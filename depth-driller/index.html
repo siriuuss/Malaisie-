@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Depth Driller</title>
+  <meta name="claude:search" content="Depth Driller is an upgrade-based digging arcade game. The player steers a drill down through soil, granite and magma layers, collects gems for coins, avoids hard rocks and lava, then upgrades fuel, speed, hull and drill power in a garage to dig deeper toward the planet core. Similar to incremental mining and upgrade games.">
+  <meta name="description" content="Depth Driller: steer your drill, collect gems, upgrade it and reach the planet's core!">
+  <!-- CrazyGames SDK v3: must be loaded before the game code -->
+  <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="hud-left">
+      <div class="pill coins"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4" stroke="#7a4a00" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span id="hud-coins">0</span></div>
+      <div class="bars">
+        <div class="bar"><span class="bar-label" id="lbl-fuel">FUEL</span><div class="bar-track"><div id="bar-fuel" class="bar-fill fuel"></div></div></div>
+        <div class="bar"><span class="bar-label" id="lbl-hull">HULL</span><div class="bar-track"><div id="bar-hull" class="bar-fill hull"></div></div></div>
+      </div>
+    </div>
+    <div id="hud-center">
+      <div id="hud-depth">0 m</div>
+      <div id="hud-layer"></div>
+    </div>
+    <div id="hud-right">
+      <button id="btn-mute" class="icon-btn" aria-label="Sound"></button>
+      <button id="btn-pause" class="icon-btn" aria-label="Pause"></button>
+    </div>
+  </div>
+
+  <div id="hint" class="hidden"></div>
+
+  <div id="overlay" class="hidden">
+    <div id="panel" class="panel"></div>
+  </div>
+
+  <div id="blocker" class="hidden"><div class="spinner"></div></div>
+  <div id="toast"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/sdk.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
