@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>
+// Cover art generator for Depth Driller. Usage: cover.html?w=1920&h=1080
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 1920, H = +q.get('h') || 1080;
+const c = document.getElementById('c'); c.width = W; c.height = H;
+const g = c.getContext('2d');
+const U = Math.min(W, H) / 800, TAU = Math.PI * 2;
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function glow(x, y, r, col, a) {
+  const gr = g.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, col.replace('A', a)); gr.addColorStop(0.35, col.replace('A', a * 0.45)); gr.addColorStop(1, col.replace('A', 0));
+  g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
+}
+const land = W / H > 1.2, port = H / W > 1.2;
+// ---- layered ground (wavy bands)
+const layers = [['#8a5a33', '#a87346'], ['#a05b3c', '#c27a55'], ['#6d717c', '#8f939e'], ['#3c4357', '#59617a'], ['#4a1d17', '#7a2e1f'], ['#6e2b0d', '#a8501a']];
+const skyH = H * (port ? 0.30 : 0.36);
+const sky = g.createLinearGradient(0, 0, 0, skyH); sky.addColorStop(0, '#2a1608'); sky.addColorStop(1, '#5b3417');
+g.fillStyle = sky; g.fillRect(0, 0, W, skyH);
+glow(W * 0.5, skyH * 0.2, 600 * U, 'rgba(255,160,60,A)', 0.25);
+const band = (H - skyH) / layers.length;
+layers.forEach((l, i) => {
+  const y0 = skyH + i * band;
+  const gr = g.createLinearGradient(0, y0, 0, y0 + band + 20 * U); gr.addColorStop(0, l[1]); gr.addColorStop(1, l[0]);
+  g.fillStyle = gr; g.beginPath(); g.moveTo(0, H);
+  for (let x = 0; x <= W; x += 20) g.lineTo(x, y0 + Math.sin(x / (90 * U) + i * 1.7) * 9 * U);
+  g.lineTo(W, H); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 3 * U; g.beginPath();
+  for (let x = 0; x <= W; x += 20) g.lineTo(x, y0 + Math.sin(x / (90 * U) + i * 1.7) * 9 * U);
+  g.stroke();
+  for (let k = 0; k < W * band / (3000 * U * U); k++) { g.fillStyle = 'rgba(0,0,0,' + (0.08 + rnd() * 0.1) + ')'; g.beginPath(); g.arc(rnd() * W, y0 + 12 * U + rnd() * (band - 12 * U), (2 + rnd() * 5) * U, 0, TAU); g.fill(); }
+});
+// grass line
+g.fillStyle = '#4f8a2b'; g.beginPath(); g.moveTo(0, skyH + 4 * U);
+for (let x = 0; x <= W; x += 20) g.lineTo(x, skyH - 6 * U + Math.sin(x / (90 * U) + 0) * 9 * U); g.lineTo(W, skyH + 4 * U); g.closePath(); g.fill();
+// molten core at the bottom
+glow(W * 0.5, H * 1.05, 520 * U, 'rgba(255,190,60,A)', 0.95);
+glow(W * 0.5, H * 1.05, 260 * U, 'rgba(255,250,200,A)', 0.9);
+// gems
+const gemCols = ['#ff8a3d', '#3ddcff', '#4dff88', '#d46bff', '#ff4d6d', '#ffe14d'];
+function gem(x, y, s, col) {
+  glow(x, y, s * 2.4, 'rgba(255,255,255,A)', 0.18);
+  g.save(); g.translate(x, y);
+  g.fillStyle = col; g.beginPath(); g.moveTo(-s, -s * .3); g.lineTo(-s * .55, -s * .85); g.lineTo(s * .55, -s * .85); g.lineTo(s, -s * .3); g.lineTo(0, s); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.moveTo(-s * .55, -s * .85); g.lineTo(0, -s * .3); g.lineTo(-s, -s * .3); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 2 * U; g.beginPath(); g.moveTo(-s, -s * .3); g.lineTo(-s * .55, -s * .85); g.lineTo(s * .55, -s * .85); g.lineTo(s, -s * .3); g.lineTo(0, s); g.closePath(); g.stroke();
+  g.restore();
+}
+// coin
+function coin(x, y, r) {
+  glow(x, y, r * 3, 'rgba(255,204,51,A)', .5);
+  g.fillStyle = '#e6a700'; g.beginPath(); g.arc(x, y + r * .12, r, 0, TAU); g.fill();
+  g.fillStyle = '#ffcc33'; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+  g.strokeStyle = '#b37f00'; g.lineWidth = r * .14; g.beginPath(); g.arc(x, y, r * .66, 0, TAU); g.stroke();
+}
+// drill
+const DX = W * (land ? 0.5 : 0.5), DY = land ? H * 0.64 : port ? H * 0.64 : H * 0.66, S = (land ? 1.55 : 1.45) * U;
+// tunnel
+g.fillStyle = 'rgba(25,12,4,.85)'; g.beginPath();
+g.moveTo(DX - 40 * S, skyH - 4 * U); g.bezierCurveTo(DX - 40 * S, (skyH + DY) / 2, DX - 120 * S, (skyH + DY) / 2, DX - 38 * S, DY);
+g.lineTo(DX + 38 * S, DY); g.bezierCurveTo(DX - 40 * S, (skyH + DY) / 2, DX + 40 * S, (skyH + DY) / 2, DX + 40 * S, skyH - 4 * U); g.closePath(); g.fill();
+// gems scattered
+const gemSpots = land ? [[.2,.5],[.3,.72],[.12,.86],[.72,.48],[.83,.7],[.68,.86],[.92,.55],[.38,.9]] : port ? [[.18,.46],[.8,.5],[.15,.7],[.85,.76],[.3,.88],[.7,.9]] : [[.15,.5],[.85,.52],[.14,.78],[.86,.8]];
+gemSpots.forEach((p, i) => gem(W * p[0], H * p[1], (22 + (i % 3) * 6) * U, gemCols[i % gemCols.length]));
+// sparks & debris around tip
+g.globalCompositeOperation = 'lighter';
+for (let i = 0; i < 60; i++) { const a = -Math.PI / 2 + (rnd() - .5) * 2.6, d = (40 + rnd() * 120) * S; g.fillStyle = rnd() < .5 ? '#ffcc66' : '#ff7a2a'; g.globalAlpha = .5 + rnd() * .5; g.beginPath(); g.arc(DX + Math.cos(a) * d * .9, DY + 70 * S + Math.sin(a) * d * -.35 + 20 * S, (1.5 + rnd() * 3) * S, 0, TAU); g.fill(); }
+g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+glow(DX, DY + 78 * S, 90 * S, 'rgba(255,200,90,A)', .7);
+g.save(); g.translate(DX, DY); g.scale(S, S);
+// tracks
+g.fillStyle = '#2b2b2b'; g.fillRect(-40, -46, 10, 70); g.fillRect(30, -46, 10, 70);
+g.fillStyle = '#555'; for (let i = 0; i < 7; i++) { g.fillRect(-40, -44 + i * 10, 10, 4); g.fillRect(30, -44 + i * 10, 10, 4); }
+// body
+const bd = g.createLinearGradient(-30, 0, 30, 0); bd.addColorStop(0, '#d98a00'); bd.addColorStop(.5, '#ffc21a'); bd.addColorStop(1, '#c97700');
+g.fillStyle = bd; g.beginPath(); g.roundRect(-31, -52, 62, 74, 12); g.fill();
+g.strokeStyle = '#7a4a00'; g.lineWidth = 3; g.stroke();
+// cockpit
+g.fillStyle = '#1b3550'; g.beginPath(); g.roundRect(-18, -40, 36, 22, 7); g.fill();
+const gl = g.createLinearGradient(0, -40, 0, -18); gl.addColorStop(0, '#9fe8ff'); gl.addColorStop(1, '#2f7fb8');
+g.fillStyle = gl; g.beginPath(); g.roundRect(-15, -37, 30, 16, 5); g.fill();
+g.fillStyle = 'rgba(255,255,255,.6)'; g.fillRect(-11, -35, 8, 3);
+// hazard stripe
+g.fillStyle = '#222'; g.fillRect(-31, 4, 62, 10);
+g.fillStyle = '#ffd21a'; for (let i = -3; i < 4; i++) { g.beginPath(); g.moveTo(i * 10 - 4, 14); g.lineTo(i * 10 + 2, 4); g.lineTo(i * 10 + 7, 4); g.lineTo(i * 10 + 1, 14); g.fill(); }
+// drill bit
+const bit = g.createLinearGradient(-26, 0, 26, 0); bit.addColorStop(0, '#7d8794'); bit.addColorStop(.45, '#eef3f8'); bit.addColorStop(1, '#6b7480');
+g.fillStyle = bit; g.beginPath(); g.moveTo(-27, 22); g.lineTo(27, 22); g.lineTo(0, 88); g.closePath(); g.fill();
+g.strokeStyle = '#4a525c'; g.lineWidth = 3; for (let i = 0; i < 4; i++) { const y = 30 + i * 14, hw = 27 * (1 - (y - 22) / 66); g.beginPath(); g.moveTo(-hw, y); g.lineTo(hw, y + 8); g.stroke(); }
+g.restore();
+// coins flying up
+const coinSpots = land ? [[-150,-40,22],[150,-80,18],[-230,-150,15],[220,-10,20]] : [[-120,-60,20],[130,-90,17],[-170,-170,14],[160,-10,18]];
+coinSpots.forEach(p => coin(DX + p[0] * U, DY + p[1] * U, p[2] * U));
+// title
+function title(text, x, y, size) {
+  g.font = `900 ${size}px "Inter Display", "Inter", sans-serif`;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.save(); g.shadowColor = 'rgba(255,150,40,.7)'; g.shadowBlur = 40 * U;
+  g.lineJoin = 'round'; g.lineWidth = size * .17; g.strokeStyle = '#2a1206'; g.strokeText(text, x, y); g.restore();
+  const gr = g.createLinearGradient(0, y - size * .5, 0, y + size * .5);
+  gr.addColorStop(0, '#fff6c8'); gr.addColorStop(.5, '#ffc21a'); gr.addColorStop(1, '#ff6a1a');
+  g.fillStyle = gr; g.fillText(text, x, y);
+}
+document.fonts.load(`900 100px "Inter Display"`).then(() => {
+  if (land) title('DEPTH DRILLER', W * .5, H * .17, 150 * U);
+  else if (port) { title('DEPTH', W * .5, H * .12, 175 * U); title('DRILLER', W * .5, H * .24, 165 * U); }
+  else { title('DEPTH', W * .5, H * .13, 150 * U); title('DRILLER', W * .5, H * .3, 140 * U); }
+  document.title = 'done';
+});
+</script></body></html>
