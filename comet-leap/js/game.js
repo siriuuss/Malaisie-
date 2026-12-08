@@ -104,7 +104,7 @@
     canvas.height = Math.round(H * DPR);
     canvas.style.width = W + 'px';
     canvas.style.height = H + 'px';
-    zoom = Math.min(H / 720, W / 520);
+    zoom = Math.min(H / 720, W / 580);
     buildBackground();
   }
 
@@ -308,7 +308,7 @@
     p0.visited = true;
     run = { score: 0, stars: 0, maxIdx: 0, continued: false, doubled: false, time: 0, leaps: 0 };
     player = { mode: 'orbit', planet: p0, from: null, ang: -Math.PI / 2, dir: 1, x: p0.x, y: p0.y - p0.R, vx: 0, vy: 0, flyT: 0, inv: 0, trail: [] };
-    cam.x = p0.x + 140; cam.y = 0; cam.shake = 0;
+    cam.x = p0.x + Math.min(150, W / zoom / 2 - 140); cam.y = 0; cam.shake = 0;
     makeCoinPath(p0);
     inputQueued = false;
     state = 'play';
@@ -529,8 +529,10 @@
   function updateCamera(dt) {
     if (!player) return;
     let tx, ty;
-    if (player.mode === 'orbit') { tx = player.planet.x + 150; ty = player.planet.y * 0.55; }
-    else { tx = player.x + 130; ty = player.y * 0.55; }
+    // look ahead, but keep the current planet on screen on narrow (portrait) views
+    const ahead = Math.min(150, W / zoom / 2 - 140);
+    if (player.mode === 'orbit') { tx = player.planet.x + ahead; ty = player.planet.y * 0.55; }
+    else { tx = player.x + ahead - 20; ty = player.y * 0.55; }
     const k = Math.min(1, dt * 2.6);
     cam.x += (tx - cam.x) * k;
     cam.y += (ty - cam.y) * Math.min(1, dt * 2);
