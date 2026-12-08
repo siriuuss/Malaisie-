@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>
+// Cover art generator for Comet Leap. Usage: cover.html?w=1920&h=1080
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 1920, H = +q.get('h') || 1080;
+const c = document.getElementById('c'); c.width = W; c.height = H;
+const g = c.getContext('2d');
+const U = Math.min(W, H) / 800;          // design unit
+const TAU = Math.PI * 2;
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function glow(x, y, r, col, a) {
+  const gr = g.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, col.replace('A', a)); gr.addColorStop(0.3, col.replace('A', a * 0.45)); gr.addColorStop(1, col.replace('A', 0));
+  g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
+}
+function planet(x, y, r, a, b, ring, bands) {
+  glow(x, y, r * 2.8, ring, 0.45);
+  g.save(); g.setLineDash([10 * U, 14 * U]); g.lineWidth = 3 * U; g.strokeStyle = ring.replace('A', 0.35);
+  g.beginPath(); g.arc(x, y, r * 1.75, 0, TAU); g.stroke(); g.restore();
+  const gr = g.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r);
+  gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr;
+  g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+  g.save(); g.beginPath(); g.arc(x, y, r, 0, TAU); g.clip(); g.translate(x, y); g.rotate(-0.35);
+  g.fillStyle = bands; for (let i = -2; i <= 2; i++) g.fillRect(-r, i * r * .38 - r * .08, r * 2, r * .16);
+  g.fillStyle = 'rgba(0,0,0,.12)'; [[.3,.2,.18],[-.35,.35,.13],[.1,-.45,.15]].forEach(k => { g.beginPath(); g.arc(k[0]*r, k[1]*r, k[2]*r, 0, TAU); g.fill(); });
+  g.restore();
+  const sh = g.createRadialGradient(x - r*.5, y - r*.5, r*.2, x, y, r*1.05);
+  sh.addColorStop(0, 'rgba(255,255,255,.2)'); sh.addColorStop(.6, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.4)');
+  g.fillStyle = sh; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+}
+function star(x, y, r, rot) {
+  glow(x, y, r * 3.2, 'rgba(255,211,77,A)', 0.6);
+  g.fillStyle = '#ffd34d'; g.beginPath();
+  for (let i = 0; i < 10; i++) { const a = rot + i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  g.closePath(); g.fill();
+}
+// background
+const bg = g.createLinearGradient(0, 0, W * .3, H); bg.addColorStop(0, '#060a22'); bg.addColorStop(1, '#1d0b3a');
+g.fillStyle = bg; g.fillRect(0, 0, W, H);
+glow(W * .15, H * .25, 700 * U, 'rgba(107,43,214,A)', .35);
+glow(W * .9, H * .85, 700 * U, 'rgba(31,111,214,A)', .35);
+glow(W * .75, H * .1, 500 * U, 'rgba(214,43,138,A)', .25);
+for (let i = 0; i < W * H / 2500; i++) { g.globalAlpha = .3 + rnd() * .7; g.fillStyle = '#fff'; const s = (rnd() < .9 ? 1.2 : 2.6) * U; g.fillRect(rnd() * W, rnd() * H, s, s); }
+g.globalAlpha = 1;
+
+const land = W / H > 1.2, port = H / W > 1.2;
+// layout per format
+const L = land ? {
+  p1: [W * .16, H * .78, 150 * U], p2: [W * .87, H * .62, 115 * U], hole: [W * .62, H * .86],
+  comet: [W * .63, H * .5], path: [[W * .2, H * .63], [W * .38, H * .36], [W * .63, H * .5]], title: [W * .5, H * .27], size: 150 * U, oneLine: true
+} : port ? {
+  p1: [W * .2, H * .86, 150 * U], p2: [W * .82, H * .58, 105 * U], hole: [W * .3, H * .58],
+  comet: [W * .62, H * .76], path: [[W * .3, H * .74], [W * .45, H * .66], [W * .62, H * .76]], title: [W * .5, H * .22], size: 175 * U, oneLine: false
+} : {
+  p1: [W * .17, H * .84, 130 * U], p2: [W * .87, H * .6, 95 * U], hole: null,
+  comet: [W * .62, H * .74], path: [[W * .28, H * .7], [W * .45, H * .6], [W * .62, H * .74]], title: [W * .5, H * .3], size: 165 * U, oneLine: false
+};
+planet(L.p1[0], L.p1[1], L.p1[2], '#ffe09a', '#c0702c', 'rgba(255,210,122,A)', 'rgba(120,40,0,.18)');
+planet(L.p2[0], L.p2[1], L.p2[2], '#7ef0c8', '#1c8a7a', 'rgba(126,240,200,A)', 'rgba(255,255,255,.12)');
+if (L.hole) {
+  const [hx, hy] = L.hole; glow(hx, hy, 150 * U, 'rgba(122,60,255,A)', .5);
+  g.lineCap = 'round';
+  [[56,'#c08bff',4],[44,'#ff7ad9',3.5],[34,'#8fd3ff',3]].forEach((a, i) => { g.strokeStyle = a[1]; g.lineWidth = a[2] * U; g.beginPath(); g.arc(hx, hy, a[0] * U, i * 2, i * 2 + 2.4); g.stroke(); g.beginPath(); g.arc(hx, hy, a[0] * U, i * 2 + Math.PI, i * 2 + Math.PI + 1.6); g.stroke(); });
+  g.fillStyle = '#000'; g.beginPath(); g.arc(hx, hy, 26 * U, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(255,220,255,.9)'; g.lineWidth = 2 * U; g.stroke();
+}
+// comet trail along quadratic curve
+const [a, b, e] = L.path; const N = 70; const pts = [];
+for (let i = 0; i <= N; i++) { const t = i / N; pts.push([(1-t)*(1-t)*a[0] + 2*(1-t)*t*b[0] + t*t*e[0], (1-t)*(1-t)*a[1] + 2*(1-t)*t*b[1] + t*t*e[1]]); }
+g.globalCompositeOperation = 'lighter';
+pts.forEach((p, i) => { const k = i / N; g.globalAlpha = k * .5; g.fillStyle = k > .5 ? '#5fe3ff' : '#2a6dff'; g.beginPath(); g.arc(p[0], p[1], (2 + k * 22) * U, 0, TAU); g.fill(); });
+g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+[.25, .45, .65].forEach((k, i) => { const p = pts[Math.round(k * N)]; star(p[0] + 30 * U, p[1] - 46 * U, 16 * U, i * .3); });
+const [cx, cy] = L.comet;
+glow(cx, cy, 120 * U, 'rgba(95,227,255,A)', .95);
+g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, cy, 22 * U, 0, TAU); g.fill();
+// title
+function title(text, x, y, size) {
+  g.font = `900 ${size}px "Inter Display", "Inter", sans-serif`;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.save(); g.shadowColor = 'rgba(120,200,255,.8)'; g.shadowBlur = 40 * U;
+  g.lineJoin = 'round'; g.lineWidth = size * .16; g.strokeStyle = '#1a0b3a'; g.strokeText(text, x, y); g.restore();
+  const gr = g.createLinearGradient(0, y - size * .5, 0, y + size * .5);
+  gr.addColorStop(0, '#ffffff'); gr.addColorStop(.55, '#9ff0ff'); gr.addColorStop(1, '#b48cff');
+  g.fillStyle = gr; g.fillText(text, x, y);
+}
+document.fonts.load(`900 100px "Inter Display"`).then(() => {
+  if (L.oneLine) title('COMET LEAP', L.title[0], L.title[1], L.size);
+  else { title('COMET', L.title[0], L.title[1] - L.size * .52, L.size); title('LEAP', L.title[0], L.title[1] + L.size * .52, L.size * 1.08); }
+  document.title = 'done';
+});
+</script></body></html>
