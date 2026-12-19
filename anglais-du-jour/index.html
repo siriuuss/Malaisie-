@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anglais du jour</title>
+<meta name="claude:search" content="Jeu quotidien pour apprendre l'anglais en dix questions : traduction, écoute, phrases à trous, phrases à remettre dans l'ordre et dictée. Un bus rouge à impériale avance d'arrêt en arrêt à chaque bonne réponse, avec points d'expérience, série de jours, niveaux et badges. Ressemble à une appli d'apprentissage de langue gamifiée.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sky:light-dark(#8fd3ff,#10273d);--sky2:light-dark(#c9ecff,#1b3a57);
+--bg:light-dark(#fff,#0e1c2b);--card:light-dark(#fff,#162a3e);
+--ink:light-dark(#1b1b2f,#f1f5fb);--soft:light-dark(#5b6275,#a9b6c8);
+--red:#d7263d;--red2:#a3182b;--yel:#ffcc00;--ok:#1e9e5a;--line:light-dark(#e3e7ef,#2a425b);--road:light-dark(#4a4f5c,#2b3340)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+header.top{background:var(--red);color:#fff;padding:10px max(16px,env(safe-area-inset-left)) 10px max(16px,env(safe-area-inset-right));padding-top:max(10px,env(safe-area-inset-top))}
+.tb{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto;flex-wrap:wrap}
+.tb h1{font-size:22px;flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.22);border-radius:99px;padding:5px 12px;font-weight:800;font-size:15px;white-space:nowrap}
+.pill svg{width:18px;height:18px}
+.scene{background:linear-gradient(var(--sky),var(--sky2));padding:18px 16px 0}
+.route{max-width:760px;margin:0 auto}
+.route svg{display:block;width:100%;height:auto}
+main{max-width:760px;margin:0 auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 6px 0 var(--line)}
+.kind{font-weight:800;color:var(--red);font-size:14px}
+.q{font-family:Fredoka,sans-serif;font-size:clamp(24px,6vw,34px);font-weight:600;margin:6px 0 4px}
+.hint{color:var(--soft);font-size:15px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(max-width:420px){.choices{grid-template-columns:minmax(0,1fr)}}
+.ch,.chip{background:var(--card);color:var(--ink);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;min-height:54px;padding:10px 14px;font-weight:800;font-size:18px;text-align:left}
+.ch:active,.chip:active{transform:translateY(2px);border-bottom-width:3px}
+.ch.good{background:#d9f6e5;border-color:var(--ok);color:#0f5a33}
+.ch.bad{background:#ffe0e4;border-color:var(--red);color:#7d1020}
+.ch[disabled]{cursor:default}
+.say{display:inline-flex;align-items:center;gap:8px;background:var(--yel);color:#1b1b2f;border:0;border-radius:99px;min-height:44px;padding:8px 16px;font-weight:800;margin-top:10px}
+.say svg{width:20px;height:20px}
+.build{min-height:62px;border:2px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{min-height:46px;font-size:17px;padding:6px 14px}
+.chip.used{visibility:hidden}
+input.spell{width:100%;font:800 20px Nunito,sans-serif;padding:14px;border:2px solid var(--line);border-radius:16px;margin-top:16px;background:var(--bg);color:var(--ink)}
+.go{display:block;width:100%;margin-top:16px;min-height:56px;border:0;border-radius:16px;background:var(--red);color:#fff;font:700 20px Fredoka,sans-serif;box-shadow:0 5px 0 var(--red2)}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red2)}
+.go[disabled]{opacity:.45}
+.go.alt{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.fb{margin-top:14px;border-radius:16px;padding:12px 14px;font-weight:700}
+.fb.good{background:#d9f6e5;color:#0f5a33}.fb.bad{background:#ffe0e4;color:#7d1020}
+.fb b{font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+.stat b{display:block;font:700 clamp(26px,7vw,40px) Fredoka,sans-serif;color:var(--red)}
+.stat span{font-size:14px;color:var(--soft);font-weight:700}
+.lvl{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.lvl i{display:block;height:100%;background:var(--yel);border-radius:99px}
+.wod{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.wod h3{font-size:30px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.bd{border:2px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.bd svg{width:34px;height:34px;flex:none}
+.bd.off{opacity:.38;filter:grayscale(1)}
+section{margin-top:22px}
+section h2{font-size:24px;margin-bottom:8px}
+.combo{font-weight:800;color:var(--red)}
+.muted{color:var(--soft);font-size:14px}
+ul.rev{padding-left:18px;margin:8px 0 0}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.pop{animation:pop .3s ease}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}#bus{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="tb">
+  <h1>Anglais du jour</h1>
+  <span class="pill" title="Série de jours"><svg viewBox="0 0 24 24"><path fill="#ffcc00" d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg><span id="pStreak">0</span> j</span>
+  <span class="pill" title="Points d'expérience"><svg viewBox="0 0 24 24"><path fill="#ffcc00" d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 16.5 5.5 21l2-7.5L2 9h7z"/></svg><span id="pXp">0</span> XP</span>
+</div></header>
+
+<div class="scene"><div class="route">
+<svg id="road" viewBox="0 0 760 150" role="img" aria-label="Trajet du bus : un arrêt par question">
+  <circle cx="680" cy="34" r="20" fill="#ffcc00"/>
+  <g fill="#fff" opacity=".9"><ellipse cx="120" cy="34" rx="38" ry="12"/><ellipse cx="146" cy="26" rx="24" ry="12"/><ellipse cx="470" cy="46" rx="30" ry="10"/><ellipse cx="490" cy="40" rx="18" ry="9"/></g>
+  <g style="fill:light-dark(#6fa8c9,#1d3c58)" opacity=".8">
+    <rect x="20" y="70" width="40" height="50"/><rect x="66" y="58" width="30" height="62"/><rect x="250" y="64" width="46" height="56"/><rect x="300" y="50" width="22" height="70"/><rect x="306" y="36" width="10" height="16"/><rect x="540" y="62" width="50" height="58"/><rect x="596" y="74" width="34" height="46"/><rect x="700" y="56" width="40" height="64"/>
+  </g>
+  <rect x="0" y="118" width="760" height="32" style="fill:var(--road)"/>
+  <g id="stops"></g>
+  <g id="bus" style="transition:transform .6s cubic-bezier(.3,1.4,.5,1)">
+    <ellipse cx="0" cy="124" rx="34" ry="4" fill="#000" opacity=".25"/>
+    <rect x="-34" y="66" width="68" height="54" rx="8" fill="#d7263d"/>
+    <rect x="-34" y="92" width="68" height="4" fill="#a3182b"/>
+    <rect x="-34" y="66" width="68" height="8" rx="6" fill="#e8475b"/>
+    <g fill="#cfeeff"><rect x="-28" y="76" width="12" height="12" rx="2"/><rect x="-12" y="76" width="12" height="12" rx="2"/><rect x="4" y="76" width="12" height="12" rx="2"/><rect x="20" y="76" width="10" height="12" rx="2"/>
+    <rect x="-28" y="99" width="12" height="11" rx="2"/><rect x="-12" y="99" width="12" height="11" rx="2"/><rect x="4" y="99" width="12" height="11" rx="2"/><rect x="22" y="99" width="8" height="18" rx="2"/></g>
+    <rect x="28" y="110" width="6" height="4" fill="#ffcc00"/>
+    <circle cx="-20" cy="120" r="7" fill="#1b1b2f"/><circle cx="-20" cy="120" r="3" fill="#9aa"/><circle cx="20" cy="120" r="7" fill="#1b1b2f"/><circle cx="20" cy="120" r="3" fill="#9aa"/>
+  </g>
+</svg>
+</div></div>
+
+<main>
+  <div id="app"></div>
+
+  <section id="dash">
+    <div class="stats">
+      <div class="stat"><b id="sLevel">1</b><span>niveau</span></div>
+      <div class="stat"><b id="sWords">0</b><span>mots appris</span></div>
+      <div class="stat"><b id="sBest">0</b><span>meilleure série</span></div>
+    </div>
+    <div class="muted" id="lvlTxt">Niveau 1 · 0 / 50 XP</div>
+    <div class="lvl"><i id="lvlBar" style="width:0%"></i></div>
+  </section>
+
+  <section>
+    <h2>Mot du jour</h2>
+    <div class="card wod">
+      <div><h3 id="wodEn">—</h3><div class="hint" id="wodFr"></div><div style="margin-top:6px" id="wodEx"></div></div>
+      <button class="say" id="wodSay" aria-label="Écouter le mot du jour"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Écouter</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Badges</h2>
+    <div class="badges" id="badges"></div>
+  </section>
+
+  <section id="revSec">
+    <h2>À revoir</h2>
+    <div class="muted" id="revTxt">Les mots ratés reviennent dans les défis des jours suivants jusqu'à ce que tu les réussisses.</div>
+    <ul class="rev" id="revList"></ul>
+  </section>
+  <p class="muted" id="saveTxt">Progression enregistrée sur cet appareil.</p>
+</main>
+
+<script>
+{
+/* ---------- Banque de mots : en|fr|niveau ---------- */
+const RAW = {
+voyage:`airport|aéroport|1;ticket|billet|1;suitcase|valise|1;passport|passeport|1;beach|plage|1;hotel|hôtel|1;map|carte|1;train|train|1;flight|vol|2;luggage|bagages|2;boarding pass|carte d'embarquement|2;departure|départ|2;arrival|arrivée|2;delay|retard|2;booking|réservation|2;customs|douane|3;sightseeing|tourisme|3;jet lag|décalage horaire|3;itinerary|itinéraire|3;currency|monnaie|3`,
+nourriture:`bread|pain|1;water|eau|1;apple|pomme|1;cheese|fromage|1;chicken|poulet|1;rice|riz|1;egg|œuf|1;milk|lait|1;bill|addition|2;spicy|épicé|2;fork|fourchette|2;knife|couteau|2;spoon|cuillère|2;tasty|savoureux|2;dish|plat|2;starter|entrée|3;sweet|sucré|1;sour|acide|3;tip|pourboire|3;leftovers|restes|3`,
+maison:`house|maison|1;kitchen|cuisine|1;bedroom|chambre|1;door|porte|1;window|fenêtre|1;key|clé|1;chair|chaise|1;table|table|1;garden|jardin|1;roof|toit|2;stairs|escalier|2;floor|sol|2;ceiling|plafond|3;drawer|tiroir|3;shelf|étagère|3;sink|évier|3;neighbour|voisin|2;rent|loyer|3`,
+ville:`street|rue|1;shop|magasin|1;bank|banque|1;church|église|1;bridge|pont|2;square|place|2;crossroads|carrefour|3;pavement|trottoir|3;traffic lights|feux|2;town hall|mairie|3;library|bibliothèque|2;bakery|boulangerie|2;pharmacy|pharmacie|1;post office|poste|2`,
+temps:`today|aujourd'hui|1;tomorrow|demain|1;yesterday|hier|1;week|semaine|1;month|mois|1;year|année|1;morning|matin|1;evening|soir|1;night|nuit|1;rain|pluie|1;sun|soleil|1;cloudy|nuageux|2;weather|météo|2;forecast|prévisions|3;storm|orage|2;early|tôt|2;late|tard|2;soon|bientôt|2`,
+verbes:`to eat|manger|1;to drink|boire|1;to sleep|dormir|1;to buy|acheter|1;to sell|vendre|2;to learn|apprendre|1;to teach|enseigner|2;to forget|oublier|2;to remember|se souvenir|2;to borrow|emprunter|3;to lend|prêter|3;to wait|attendre|1;to find|trouver|1;to lose|perdre|2;to choose|choisir|2;to build|construire|2;to break|casser|2;to fix|réparer|3;to share|partager|2;to grow|grandir|3;to sweep|balayer|3;to whisper|chuchoter|3`,
+adjectifs:`big|grand|1;small|petit|1;hot|chaud|1;cold|froid|1;happy|heureux|1;tired|fatigué|1;cheap|bon marché|2;expensive|cher|2;busy|occupé|2;quiet|calme|2;loud|bruyant|2;empty|vide|2;full|plein|2;brave|courageux|2;lazy|paresseux|2;clever|intelligent|2;angry|en colère|2;shy|timide|3;proud|fier|3;worried|inquiet|3;reliable|fiable|3;awkward|gênant|3`,
+travail:`job|emploi|1;office|bureau|1;meeting|réunion|2;boss|patron|1;colleague|collègue|2;salary|salaire|2;deadline|date limite|3;skill|compétence|3;to hire|embaucher|3;holiday|vacances|1;email|courriel|1;task|tâche|2;goal|objectif|2`,
+corps:`head|tête|1;hand|main|1;foot|pied|1;eye|œil|1;mouth|bouche|1;ear|oreille|1;knee|genou|2;shoulder|épaule|2;back|dos|2;tooth|dent|2;throat|gorge|3;elbow|coude|3;ankle|cheville|3`,
+nature:`tree|arbre|1;river|rivière|1;mountain|montagne|1;sea|mer|1;flower|fleur|1;bird|oiseau|1;forest|forêt|2;island|île|2;sky|ciel|1;leaf|feuille|2;wave|vague|2;sand|sable|2;cliff|falaise|3;shell|coquillage|3`
+};
+const WORDS = [];
+for (const [th, s] of Object.entries(RAW)) for (const e of s.split(';')) { const [en, fr, l] = e.split('|'); WORDS.push({ id: en, en, fr, lvl: +l, th }); }
+
+/* ---------- Phrases : anglais | français | mot à trouver | niveau ---------- */
+const SENT = `I would like a cup of coffee, please.|Je voudrais une tasse de café, s'il vous plaît.|cup|1
+Where is the train station?|Où est la gare ?|station|1
+Can I have the bill, please?|Puis-je avoir l'addition, s'il vous plaît ?|bill|1
+My flight is two hours late.|Mon vol a deux heures de retard.|late|2
+How much does this cost?|Combien ça coûte ?|cost|1
+I am looking for my keys.|Je cherche mes clés.|looking|1
+She has lived here for ten years.|Elle vit ici depuis dix ans.|for|2
+We are going to the beach tomorrow.|Nous allons à la plage demain.|beach|1
+It is raining again today.|Il pleut encore aujourd'hui.|raining|1
+Could you speak more slowly?|Pourriez-vous parler plus lentement ?|slowly|2
+I don't understand this word.|Je ne comprends pas ce mot.|understand|1
+He forgot his umbrella at home.|Il a oublié son parapluie à la maison.|forgot|2
+Turn left at the traffic lights.|Tournez à gauche aux feux.|left|2
+The shop closes at six.|Le magasin ferme à six heures.|closes|1
+I have never been to London.|Je ne suis jamais allé à Londres.|never|2
+We missed the last bus.|Nous avons raté le dernier bus.|missed|2
+This soup is too spicy for me.|Cette soupe est trop épicée pour moi.|spicy|2
+Do you mind if I sit here?|Ça vous dérange si je m'assois ici ?|mind|3
+I am used to waking up early.|J'ai l'habitude de me lever tôt.|used|3
+Let me know when you arrive.|Préviens-moi quand tu arrives.|know|2
+She is better at maths than me.|Elle est meilleure que moi en maths.|better|2
+I can't wait to see you.|J'ai hâte de te voir.|wait|2
+It takes ten minutes to walk there.|Il faut dix minutes pour y aller à pied.|takes|3
+We ran out of milk.|Nous n'avons plus de lait.|ran|3
+He gave up smoking last year.|Il a arrêté de fumer l'an dernier.|gave|3
+The meeting was put off until Monday.|La réunion a été reportée à lundi.|off|3
+I'd rather stay at home tonight.|Je préfère rester à la maison ce soir.|rather|3
+Is breakfast included?|Le petit-déjeuner est-il compris ?|included|2
+My phone battery is almost dead.|La batterie de mon téléphone est presque vide.|almost|2
+Could you take a picture of us?|Pourriez-vous nous prendre en photo ?|picture|1
+I have been waiting for an hour.|J'attends depuis une heure.|waiting|3
+What time does the museum open?|À quelle heure ouvre le musée ?|open|1
+I'm afraid I can't come.|Je crains de ne pas pouvoir venir.|afraid|3
+They live next to the river.|Ils habitent à côté de la rivière.|next|1
+Please fill in this form.|Veuillez remplir ce formulaire.|fill|3
+The room is bigger than I thought.|La chambre est plus grande que je pensais.|bigger|2
+I need to charge my phone.|Je dois recharger mon téléphone.|charge|2
+Keep the change.|Gardez la monnaie.|change|2
+How long have you been learning English?|Depuis combien de temps apprends-tu l'anglais ?|long|3
+Every day I learn something new.|Chaque jour j'apprends quelque chose de nouveau.|learn|1`.split('\n').map((l, i) => { const [en, fr, gap, lv] = l.split('|'); return { id: 's' + i, en, fr, gap, lvl: +lv }; });
+
+/* ---------- Utilitaires ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const today = () => dayKey(new Date());
+const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); };
+function rng(seed) { let a = 0; for (const c of seed) a = Math.imul(a ^ c.charCodeAt(0), 2654435761) >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const shuffle = (arr, r) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim();
+function lev(a, b) { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
+const levelOf = xp => Math.floor(Math.sqrt(xp / 50)) + 1;
+const xpFor = l => 50 * (l - 1) ** 2;
+const tierOf = l => l <= 2 ? 1 : l <= 5 ? 2 : 3;
+
+/* ---------- Voix anglaise ---------- */
+let voice = null;
+function pickVoice() { try { const vs = speechSynthesis.getVoices(); voice = vs.find(v => v.lang === 'en-GB') || vs.find(v => /^en/.test(v.lang)) || null; } catch (e) { } }
+try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) { }
+const canSpeak = (() => { try { return 'speechSynthesis' in window; } catch (e) { return false; } })();
+function speak(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/^to /, '')); u.lang = 'en-GB'; if (voice) u.voice = voice; u.rate = .9; speechSynthesis.speak(u); } catch (e) { } }
+const SAY = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+
+/* ---------- État ---------- */
+const BLANK = { xp: 0, streak: 0, best: 0, lastDay: '', days: 0, perfect: 0, learned: [], review: [] };
+let P = { ...BLANK };          // progression durable
+let S = null;                  // session en cours
+const N = 10;                  // questions par jour
+
+function loadLocal() { try { const j = JSON.parse(localStorage.getItem('adj-progress') || 'null'); if (j) P = { ...BLANK, ...j }; } catch (e) { } }
+let db = null, docRef = null, dbReady = false;
+function save() {
+  try { localStorage.setItem('adj-progress', JSON.stringify(P)); } catch (e) { }
+  if (docRef && dbReady) docRef.set(JSON.parse(JSON.stringify(P))).then(() => { $('saveTxt').textContent = 'Progression enregistrée dans ton compte : elle te suit sur tous tes appareils.'; }).catch(() => { $('saveTxt').textContent = 'Progression enregistrée sur cet appareil (compte injoignable).'; });
+}
+
+/* ---------- Construction du défi du jour ---------- */
+function buildSession(seedDay, practice) {
+  const r = rng(seedDay + (practice ? ':p' + Date.now() : ''));
+  const tier = tierOf(levelOf(P.xp));
+  const pool = WORDS.filter(w => w.lvl <= tier);
+  const fresh = shuffle(pool.filter(w => !P.learned.includes(w.id)), r);
+  const known = shuffle(pool.filter(w => P.learned.includes(w.id)), r);
+  const rev = P.review.map(id => WORDS.find(w => w.id === id)).filter(Boolean).slice(0, 3);
+  const words = [...rev, ...fresh, ...known].filter((w, i, a) => a.indexOf(w) === i);
+  const sents = shuffle(SENT.filter(s => s.lvl <= tier), r);
+  const plan = shuffle(['fr2en', 'en2fr', 'listen', 'gap', 'order', 'spell', 'fr2en', 'gap', 'order', 'spell'], r).map(k => k === 'listen' && !canSpeak ? 'en2fr' : k);
+  let wi = 0, si = 0;
+  const qs = plan.map(k => {
+    if (k === 'gap' || k === 'order') {
+      const s = sents[si++ % sents.length];
+      if (k === 'gap') { const others = shuffle(SENT.filter(x => x.gap !== s.gap).map(x => x.gap), r).slice(0, 3); return { k, sid: s.id, opts: shuffle([s.gap, ...others], r) }; }
+      return { k, sid: s.id, opts: shuffle(s.en.replace(/[.?!,]/g, '').split(' '), r) };
+    }
+    const w = words[wi++ % words.length];
+    const same = shuffle(pool.filter(x => x.id !== w.id && x.th === w.th), r);
+    const any = shuffle(pool.filter(x => x.id !== w.id && x.th !== w.th), r);
+    const d = [...same, ...any].slice(0, 3);
+    const field = k === 'en2fr' ? 'fr' : 'en';
+    return { k, wid: w.id, opts: k === 'spell' ? [] : shuffle([w, ...d], r).map(x => x[field]) };
+  });
+  return { day: seedDay, practice: !!practice, qs, i: 0, score: 0, combo: 0, gained: 0, answered: false, built: [], typed: '', last: null };
+}
+
+/* ---------- Rendu ---------- */
+const app = $('app');
+const W = id => WORDS.find(w => w.id === id);
+const ST = id => SENT.find(s => s.id === id);
+const KIND = { fr2en: 'Traduis en anglais', en2fr: 'Traduis en français', listen: 'Écoute et choisis', gap: 'Complète la phrase', order: 'Remets la phrase dans l\'ordre', spell: 'Écris le mot en anglais' };
+
+function answerOf(q) { if (q.k === 'gap') return ST(q.sid).gap; if (q.k === 'order') return ST(q.sid).en.replace(/[.?!,]/g, ''); const w = W(q.wid); return q.k === 'en2fr' ? w.fr : w.en; }
+
+function renderQ() {
+  const q = S.qs[S.i], done = S.answered;
+  let body = '';
+  if (q.k === 'fr2en') body = `<div class="q">« ${esc(W(q.wid).fr)} »</div>`;
+  if (q.k === 'en2fr') body = `<div class="q">${esc(W(q.wid).en)}</div><button class="say" data-say="${esc(W(q.wid).en)}">${SAY}Écouter</button>`;
+  if (q.k === 'listen') body = `<div class="q">Quel mot entends-tu ?</div><button class="say" data-say="${esc(W(q.wid).en)}">${SAY}Réécouter</button>`;
+  if (q.k === 'gap') { const s = ST(q.sid); const shown = s.en.replace(new RegExp('\\b' + s.gap + '\\b'), done ? s.gap.toUpperCase() : '_____'); body = `<div class="q">${esc(shown)}</div><div class="hint">${esc(s.fr)}</div>`; }
+  if (q.k === 'order') { const s = ST(q.sid); body = `<div class="q" style="font-size:22px">« ${esc(s.fr)} »</div><div class="build" id="build">${S.built.map((t, j) => `<button class="chip" data-un="${j}" ${done ? 'disabled' : ''}>${esc(q.opts[t])}</button>`).join('') || '<span class="hint" style="padding:10px">Touche les mots dans l\'ordre…</span>'}</div><div class="bank">${q.opts.map((t, j) => `<button class="chip ${S.built.includes(j) ? 'used' : ''}" data-pick="${j}" ${done ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div>`; }
+  if (q.k === 'spell') { const w = W(q.wid); body = `<div class="q">« ${esc(w.fr)} »</div><button class="say" data-say="${esc(w.en)}">${SAY}Indice audio</button><input class="spell" id="spell" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Tape ta réponse" value="${esc(S.typed)}" ${done ? 'disabled' : ''}>`; }
+  if (q.opts.length && q.k !== 'order') {
+    const ans = answerOf(q);
+    body += `<div class="choices">${q.opts.map((o, j) => { let c = ''; if (done) { if (o === ans) c = 'good'; else if (S.last && S.last.pick === o) c = 'bad'; } return `<button class="ch ${c}" data-ch="${j}" ${done ? 'disabled' : ''}>${esc(o)}</button>`; }).join('')}</div>`;
+  }
+  let fb = '';
+  if (done) {
+    const L = S.last;
+    if (L.ok) fb = `<div class="fb good pop">${L.near ? 'Presque parfait ! Orthographe : ' : 'Bravo ! '}<b>${esc(answerOf(q))}</b> · +${L.xp} XP${S.combo >= 3 ? ` <span class="combo">· combo ×${S.combo}</span>` : ''}</div>`;
+    else fb = `<div class="fb bad pop">La bonne réponse : <b>${esc(q.k === 'order' ? ST(q.sid).en : answerOf(q))}</b>${q.k === 'gap' || q.k === 'order' ? '' : ` <span class="muted">(${esc(W(q.wid).en)} = ${esc(W(q.wid).fr)})</span>`}</div>`;
+  }
+  const needBtn = q.k === 'order' || q.k === 'spell';
+  const btn = done ? `<button class="go" id="next">${S.i + 1 < S.qs.length ? 'Arrêt suivant' : 'Terminus !'}</button>` : needBtn ? `<button class="go" id="check" ${q.k === 'order' && S.built.length !== q.opts.length ? 'disabled' : ''}>Vérifier</button>` : '';
+  app.innerHTML = `<div class="card"><div class="kind">${S.practice ? 'Entraînement libre · ' : ''}Question ${S.i + 1} / ${S.qs.length} · ${KIND[q.k]}</div>${body}${fb}${btn}</div>`;
+  if (q.k === 'spell' && !done) { const i = $('spell'); i.focus({ preventScroll: true }); }
+  moveBus(S.i + (done ? 1 : 0));
+}
+
+function grade(ok, extra) {
+  const q = S.qs[S.i];
+  S.answered = true;
+  if (ok) { S.combo++; S.score++; } else S.combo = 0;
+  const xp = ok ? 10 + Math.min(10, Math.max(0, S.combo - 1) * 2) : 0;
+  S.gained += xp;
+  S.last = { ok, xp, ...extra };
+  if (q.wid) {
+    if (ok) { if (!P.learned.includes(q.wid)) P.learned.push(q.wid); P.review = P.review.filter(x => x !== q.wid); }
+    else { if (!P.review.includes(q.wid)) P.review.push(q.wid); P.learned = P.learned.filter(x => x !== q.wid); }
+  }
+  if (ok && q.k === 'gap' || ok && q.k === 'order') { /* phrases : seul le résultat compte */ }
+  P.xp += xp;
+  renderQ(); renderDash();
+  if (ok && (q.k === 'fr2en' || q.k === 'spell' || q.k === 'listen')) speak(W(q.wid).en);
+  if (q.k === 'order' || q.k === 'gap') speak(ST(q.sid).en);
+}
+
+function finish() {
+  const perfect = S.score === S.qs.length;
+  let bonus = 0;
+  if (!S.practice) {
+    if (P.lastDay !== S.day) {
+      P.streak = P.lastDay === yesterday() ? P.streak + 1 : 1;
+      P.best = Math.max(P.best, P.streak); P.days++; P.lastDay = S.day;
+      bonus = 20 + (perfect ? 30 : 0); if (perfect) P.perfect++;
+      P.xp += bonus;
+    }
+  }
+  const msg = perfect ? 'Sans faute !' : S.score >= 7 ? 'Très beau trajet !' : S.score >= 4 ? 'Pas mal du tout !' : 'Le plus dur, c\'est de commencer.';
+  const res = { score: S.score, n: S.qs.length, gained: S.gained + bonus, bonus, practice: S.practice };
+  S = null; save(); renderDash(); renderHome(res, msg);
+}
+
+function renderHome(res, msg) {
+  const doneToday = P.lastDay === today();
+  let h = '';
+  if (res) h = `<div class="card pop"><div class="kind">${res.practice ? 'Entraînement terminé' : 'Défi du jour terminé'}</div><div class="q">${esc(msg)}</div><p style="margin:4px 0 0;font-size:18px"><b>${res.score} / ${res.n}</b> bonnes réponses · <b>+${res.gained} XP</b>${res.bonus ? ` <span class="muted">(dont ${res.bonus} de bonus du jour)</span>` : ''}</p><p class="muted" style="margin:6px 0 0">Série : ${P.streak} jour${P.streak > 1 ? 's' : ''} d'affilée. Reviens demain pour la prolonger.</p><button class="go alt" id="practice">Encore un tour (entraînement)</button></div>`;
+  else if (doneToday) h = `<div class="card"><div class="kind">Défi du jour</div><div class="q">C'est fait pour aujourd'hui !</div><p class="hint" style="margin:0">Ta série est à ${P.streak} jour${P.streak > 1 ? 's' : ''}. Un nouveau trajet t'attend demain.</p><button class="go alt" id="practice">Entraînement libre</button></div>`;
+  else h = `<div class="card"><div class="kind">${P.streak && P.lastDay === yesterday() ? `Série en cours : ${P.streak} jour${P.streak > 1 ? 's' : ''}, ne la casse pas !` : 'Nouveau trajet disponible'}</div><div class="q">Défi du jour : 10 arrêts</div><p class="hint" style="margin:0">Traductions, écoute, phrases à trous, phrases à remettre dans l'ordre et dictée. Environ 5 minutes.${P.review.length ? ` ${Math.min(3, P.review.length)} mot${P.review.length > 1 ? 's' : ''} à revoir glissé${P.review.length > 1 ? 's' : ''} dedans.` : ''}</p><button class="go" id="start">Monter dans le bus</button></div>`;
+  app.innerHTML = h;
+  moveBus(res ? N : 0);
+}
+
+function renderDash() {
+  const l = levelOf(P.xp), a = xpFor(l), b = xpFor(l + 1);
+  $('pStreak').textContent = P.streak; $('pXp').textContent = P.xp;
+  $('sLevel').textContent = l; $('sWords').textContent = P.learned.length; $('sBest').textContent = P.best;
+  $('lvlTxt').textContent = `Niveau ${l} · ${P.xp - a} / ${b - a} XP pour le niveau ${l + 1} · mots de difficulté ${tierOf(l)}/3`;
+  $('lvlBar').style.width = Math.round((P.xp - a) / (b - a) * 100) + '%';
+  const B = [
+    ['Premier trajet', P.days >= 1], ['3 jours d\'affilée', P.best >= 3], ['Une semaine', P.best >= 7], ['Un mois !', P.best >= 30],
+    ['Sans faute', P.perfect >= 1], ['50 mots', P.learned.length >= 50], ['100 mots', P.learned.length >= 100], ['1 000 XP', P.xp >= 1000]
+  ];
+  $('badges').innerHTML = B.map(([t, on]) => `<div class="bd ${on ? '' : 'off'}"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ffcc00"/><circle cx="20" cy="20" r="13" fill="#d7263d"/><path d="M20 11l2.6 5.6 6 .6-4.5 4 1.3 6L20 24.2 14.6 27.2l1.3-6-4.5-4 6-.6z" fill="#fff"/></svg>${esc(t)}</div>`).join('');
+  const rv = P.review.map(W).filter(Boolean);
+  $('revList').innerHTML = rv.length ? rv.map(w => `<li><b>${esc(w.en)}</b> — ${esc(w.fr)}</li>`).join('') : '<li class="muted">Rien pour l\'instant.</li>';
+}
+
+function renderWod() {
+  const r = rng('wod' + today());
+  const tier = tierOf(levelOf(P.xp));
+  const pool = WORDS.filter(w => w.lvl === Math.min(3, tier + 1)).concat(WORDS.filter(w => w.lvl === tier));
+  const w = pool[Math.floor(r() * pool.length)];
+  $('wodEn').textContent = w.en; $('wodFr').textContent = w.fr + ' · thème ' + w.th;
+  const ex = SENT.find(s => new RegExp('\\b' + w.en.replace(/^to /, '') + '\\b', 'i').test(s.en));
+  $('wodEx').textContent = ex ? ex.en + ' — ' + ex.fr : '';
+  $('wodSay').onclick = () => speak(w.en);
+}
+
+/* ---------- Bus ---------- */
+function drawStops() { let g = ''; for (let i = 0; i <= N; i++) { const x = 40 + i * 68; g += `<rect x="${x - 2}" y="${i === N ? 84 : 96}" width="4" height="${i === N ? 34 : 22}" fill="#fff" opacity=".8"/><circle cx="${x}" cy="${i === N ? 84 : 96}" r="${i === N ? 8 : 5}" fill="${i === N ? '#ffcc00' : '#fff'}"/>`; } g += '<g fill="#fff" opacity=".55">' + Array.from({ length: 19 }, (_, i) => `<rect x="${i * 42}" y="133" width="22" height="3"/>`).join('') + '</g>'; $('stops').innerHTML = g; }
+function moveBus(n) { $('bus').setAttribute('transform', `translate(${40 + n * 68} 0)`); }
+
+/* ---------- Événements ---------- */
+app.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.say) return speak(t.dataset.say);
+  if (t.id === 'start') { S = buildSession(today(), false); snap(); renderQ(); if (S.qs[0].k === 'listen') speak(W(S.qs[0].wid).en); return; }
+  if (t.id === 'practice') { S = buildSession(today(), true); snap(); renderQ(); if (S.qs[0].k === 'listen') speak(W(S.qs[0].wid).en); return; }
+  if (t.id === 'next') { if (S.i + 1 >= S.qs.length) return finish(); S.i++; S.answered = false; S.built = []; S.typed = ''; S.last = null; snap(); renderQ(); const q = S.qs[S.i]; if (q.k === 'listen') speak(W(q.wid).en); return; }
+  if (!S || S.answered) return;
+  const q = S.qs[S.i];
+  if (t.dataset.ch != null) { const pick = q.opts[+t.dataset.ch]; return grade(pick === answerOf(q), { pick }); }
+  if (t.dataset.pick != null) { S.built.push(+t.dataset.pick); return renderQ(); }
+  if (t.dataset.un != null) { S.built.splice(+t.dataset.un, 1); return renderQ(); }
+  if (t.id === 'check' && q.k === 'order') { const got = S.built.map(j => q.opts[j]).join(' '); return grade(norm(got) === norm(answerOf(q))); }
+  if (t.id === 'check' && q.k === 'spell') checkSpell();
+});
+function checkSpell() { const q = S.qs[S.i], v = norm($('spell').value), a = norm(answerOf(q)), a2 = norm(a.replace(/^to /, '')); if (!v) return; const exact = v === a || v === a2; const near = !exact && a2.length > 4 && Math.min(lev(v, a), lev(v, a2)) <= 1; grade(exact || near, { near }); }
+app.addEventListener('input', e => { if (e.target.id === 'spell' && S) S.typed = e.target.value; });
+app.addEventListener('keydown', e => { if (e.target.id === 'spell' && e.key === 'Enter' && S && !S.answered) { e.preventDefault(); checkSpell(); } });
+
+/* ---------- Démarrage ---------- */
+function snap() { /* l'état de session est repris par claude.hot */ }
+window.claude?.hot?.snapshot?.(() => ({ S }));
+function start(d) {
+  loadLocal(); drawStops();
+  if (d && d.S && d.S.day === today()) S = d.S;
+  renderDash(); renderWod();
+  if (S) renderQ(); else renderHome();
+  connectDb();
+}
+async function connectDb() {
+  try {
+    const user = await window.claude?.use?.('user');
+    db = await window.claude?.use?.('db');
+    if (!db || !user) return;
+    const id = await user.id(); if (!id) return;
+    docRef = db.doc('data/users/' + id + '/progress');
+    const timer = setTimeout(() => { $('saveTxt').textContent = 'Progression enregistrée sur cet appareil (compte lent à répondre).'; }, 10000);
+    const s = await docRef.get();
+    clearTimeout(timer);
+    if (s.exists) {
+      const r = { ...BLANK, ...s.data() };
+      // garde la version la plus avancée (compte ou appareil)
+      if (r.xp >= P.xp) { P = { ...r, learned: [...r.learned], review: [...r.review] }; }
+      dbReady = true;
+      if (r.xp < P.xp) save();
+    } else if (!s.metadata || s.metadata.fromCache === false) { dbReady = true; if (P.xp > 0) save(); }
+    else return;
+    $('saveTxt').textContent = 'Progression enregistrée dans ton compte : elle te suit sur tous tes appareils.';
+    renderDash(); renderWod(); if (!S) renderHome();
+  } catch (e) { }
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
