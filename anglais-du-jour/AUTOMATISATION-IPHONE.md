@@ -1,7 +1,7 @@
 # Anglais du jour : l'automatisation iPhone
 
 Le jeu : https://claude.ai/artifact/NMQJEgpu8h8ZRj3xX94Tjr
-(10 questions par jour, un bus qui avance à chaque bonne réponse, XP, série de jours, niveaux, badges, mots ratés qui reviennent.)
+(Niveau B1, une séance d'environ 10 minutes par jour en 5 étapes : révisions espacées, vocabulaire, grammaire, écoute/dictée, lecture ou traduction. Réponses avec choix, sans choix ou en mélange.)
 
 ## 1. Le rendez-vous quotidien (automatisation principale)
 
@@ -10,7 +10,7 @@ Le jeu : https://claude.ai/artifact/NMQJEgpu8h8ZRj3xX94Tjr
 3. Règle l'heure (par exemple 19:30), **Quotidien**.
 4. Coche **Exécuter immédiatement** (et désactive « Me notifier lors de l'exécution » si tu veux).
 5. **Suivant** → **Nouvelle automatisation vide** → **Ajouter une action** :
-   - `Afficher une notification` : « 🚌 Ton bus d'anglais part ! 10 arrêts, 5 minutes. »
+   - `Afficher une notification` : « 🚌 Ton bus d'anglais part ! 10 minutes, 5 étapes. »
    - `Ouvrir les URL` : colle le lien du jeu ci-dessus.
 6. **OK**.
 
@@ -22,7 +22,7 @@ Pour remplacer un réflexe par 5 minutes d'anglais :
 
 1. **Automatisation** → **+** → **App**.
 2. Choisis une app que tu ouvres souvent (réseau social, vidéo…), coche **Est ouverte**, **Exécuter immédiatement**.
-3. Action `Afficher une notification` : « Défi d'anglais fait aujourd'hui ? Sinon, 5 min d'abord 😉 »
+3. Action `Afficher une notification` : « Défi d'anglais fait aujourd'hui ? Sinon, 10 min d'abord 😉 »
    (ou directement `Ouvrir les URL` avec le lien du jeu si tu veux être strict).
 
 ## 3. Un bouton sur l'écran d'accueil
@@ -34,6 +34,6 @@ Pour remplacer un réflexe par 5 minutes d'anglais :
 
 - Le lien s'ouvre dans l'app Claude ou dans Safari : il faut être connecté à ton compte claude.ai.
 - La progression (XP, série, mots appris, mots à revoir) est enregistrée dans ton compte et te suit d'un appareil à l'autre.
-- Le défi du jour ne compte qu'une fois par jour ; après, le bouton « Entraînement libre » permet de rejouer sans limite.
-- Les mots ratés passent dans « À revoir » et reviennent dans les défis suivants jusqu'à ce que tu les réussisses.
-- Le niveau monte avec l'XP et débloque des mots plus difficiles (3 paliers).
+- La séance du jour ne compte qu'une fois par jour ; après, « Entraînement libre » propose un mélange au hasard, sans limite.
+- Révisions espacées : une notion réussie revient après 1, 3, 7, 14 puis 30 jours ; ratée, elle revient le lendemain.
+- Le point de grammaire et le thème de vocabulaire changent chaque jour ; lecture et traductions alternent.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anglais du jour</title>
-<meta name="claude:search" content="Jeu quotidien pour apprendre l'anglais en dix questions : traduction, écoute, phrases à trous, phrases à remettre dans l'ordre et dictée. Un bus rouge à impériale avance d'arrêt en arrêt à chaque bonne réponse, avec points d'expérience, série de jours, niveaux et badges. Ressemble à une appli d'apprentissage de langue gamifiée.">
+<meta name="claude:search" content="Jeu quotidien d'anglais niveau B1 d'environ dix minutes : révisions espacées, vocabulaire, phrasal verbs, faux amis, grammaire, dictée, lecture et traduction. On répond avec des choix ou en écrivant librement ; un bus rouge à impériale avance d'étape en étape. Points d'expérience, série de jours, niveaux, badges et suivi du temps passé, comme une appli d'apprentissage de langue gamifiée.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -12,67 +12,97 @@
 --sky:light-dark(#8fd3ff,#10273d);--sky2:light-dark(#c9ecff,#1b3a57);
 --bg:light-dark(#fff,#0e1c2b);--card:light-dark(#fff,#162a3e);
 --ink:light-dark(#1b1b2f,#f1f5fb);--soft:light-dark(#5b6275,#a9b6c8);
---red:#d7263d;--red2:#a3182b;--yel:#ffcc00;--ok:#1e9e5a;--line:light-dark(#e3e7ef,#2a425b);--road:light-dark(#4a4f5c,#2b3340)}
+--red:#d7263d;--red2:#a3182b;--yel:#ffcc00;--ok:#1e9e5a;--line:light-dark(#e3e7ef,#2a425b);--road:light-dark(#4a4f5c,#2b3340);
+--okbg:light-dark(#d9f6e5,#133d2a);--okink:light-dark(#0f5a33,#9ff0c4);--badbg:light-dark(#ffe0e4,#4a1820);--badink:light-dark(#7d1020,#ffb3bf);--midbg:light-dark(#fff3c4,#463a0e);--midink:light-dark(#6b5200,#ffe27a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
-button{font:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-header.top{background:var(--red);color:#fff;padding:10px max(16px,env(safe-area-inset-left)) 10px max(16px,env(safe-area-inset-right));padding-top:max(10px,env(safe-area-inset-top))}
-.tb{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+header.top{background:var(--red);color:#fff;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));padding-top:max(10px,env(safe-area-inset-top))}
+.tb{display:flex;align-items:center;gap:8px;max-width:760px;margin:0 auto;flex-wrap:wrap}
 .tb h1{font-size:22px;flex:1}
 .pill{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.22);border-radius:99px;padding:5px 12px;font-weight:800;font-size:15px;white-space:nowrap}
 .pill svg{width:18px;height:18px}
-.scene{background:linear-gradient(var(--sky),var(--sky2));padding:18px 16px 0}
+.scene{background:linear-gradient(var(--sky),var(--sky2));padding:14px 16px 0}
 .route{max-width:760px;margin:0 auto}
 .route svg{display:block;width:100%;height:auto}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:760px;margin:0 auto;padding:8px 0 10px;background:var(--road)}
+.steps span{color:#cfd6e2;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;text-align:center;line-height:1.2}
+.steps span.on{color:var(--yel)}
+.steps span.done{color:#fff}
 main{max-width:760px;margin:0 auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
 .card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 6px 0 var(--line)}
-.kind{font-weight:800;color:var(--red);font-size:14px}
-.q{font-family:Fredoka,sans-serif;font-size:clamp(24px,6vw,34px);font-weight:600;margin:6px 0 4px}
+.kind{font-weight:800;color:var(--red);font-size:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.kind em{font-style:normal;color:var(--soft)}
+.q{font-family:Fredoka,sans-serif;font-size:clamp(22px,5.6vw,32px);font-weight:600;margin:8px 0 4px;overflow-wrap:anywhere}
+.q.s{font-size:clamp(19px,4.6vw,24px);line-height:1.3}
 .hint{color:var(--soft);font-size:15px}
+.text{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;font-size:16px;line-height:1.55}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
-@media(max-width:420px){.choices{grid-template-columns:minmax(0,1fr)}}
-.ch,.chip{background:var(--card);color:var(--ink);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;min-height:54px;padding:10px 14px;font-weight:800;font-size:18px;text-align:left}
+.choices.one{grid-template-columns:minmax(0,1fr)}
+@media(max-width:440px){.choices{grid-template-columns:minmax(0,1fr)}}
+.ch,.chip{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;min-height:54px;padding:10px 14px;font-weight:800;font-size:17px;text-align:left}
 .ch:active,.chip:active{transform:translateY(2px);border-bottom-width:3px}
-.ch.good{background:#d9f6e5;border-color:var(--ok);color:#0f5a33}
-.ch.bad{background:#ffe0e4;border-color:var(--red);color:#7d1020}
+.ch.good{background:var(--okbg);border-color:var(--ok);color:var(--okink)}
+.ch.bad{background:var(--badbg);border-color:var(--red);color:var(--badink)}
 .ch[disabled]{cursor:default}
 .say{display:inline-flex;align-items:center;gap:8px;background:var(--yel);color:#1b1b2f;border:0;border-radius:99px;min-height:44px;padding:8px 16px;font-weight:800;margin-top:10px}
 .say svg{width:20px;height:20px}
+.link{background:none;border:0;color:var(--red);font-weight:800;text-decoration:underline;min-height:44px;padding:8px 0;margin-top:6px}
 .build{min-height:62px;border:2px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{min-height:46px;font-size:17px;padding:6px 14px}
 .chip.used{visibility:hidden}
-input.spell{width:100%;font:800 20px Nunito,sans-serif;padding:14px;border:2px solid var(--line);border-radius:16px;margin-top:16px;background:var(--bg);color:var(--ink)}
+.free{width:100%;font:800 19px Nunito,sans-serif;padding:14px;border:2px solid var(--line);border-radius:16px;margin-top:16px;background:var(--bg);color:var(--ink)}
+textarea.free{min-height:96px;resize:vertical;font-weight:700}
 .go{display:block;width:100%;margin-top:16px;min-height:56px;border:0;border-radius:16px;background:var(--red);color:#fff;font:700 20px Fredoka,sans-serif;box-shadow:0 5px 0 var(--red2)}
 .go:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red2)}
 .go[disabled]{opacity:.45}
 .go.alt{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.row3 button{min-height:52px;border-radius:14px;border:2px solid var(--line);font-weight:800;font-size:15px;background:var(--card)}
+.row3 .g{background:var(--okbg);color:var(--okink);border-color:var(--ok)}
+.row3 .m{background:var(--midbg);color:var(--midink)}
+.row3 .b{background:var(--badbg);color:var(--badink)}
 .fb{margin-top:14px;border-radius:16px;padding:12px 14px;font-weight:700}
-.fb.good{background:#d9f6e5;color:#0f5a33}.fb.bad{background:#ffe0e4;color:#7d1020}
-.fb b{font-weight:800}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.fb.good{background:var(--okbg);color:var(--okink)}.fb.bad{background:var(--badbg);color:var(--badink)}.fb.mid{background:var(--midbg);color:var(--midink)}
+.fb b{font-weight:800}.fb .ex{display:block;font-weight:600;margin-top:6px;opacity:.9}
+.fb mark{background:var(--yel);color:#1b1b2f;border-radius:4px;padding:0 3px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;text-align:center}
-.stat b{display:block;font:700 clamp(26px,7vw,40px) Fredoka,sans-serif;color:var(--red)}
+.stat b{display:block;font:700 clamp(26px,7vw,38px) Fredoka,sans-serif;color:var(--red)}
 .stat span{font-size:14px;color:var(--soft);font-weight:700}
 .lvl{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
 .lvl i{display:block;height:100%;background:var(--yel);border-radius:99px}
-.wod{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
-.wod h3{font-size:30px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:130px;margin-top:10px}
+.week div{display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:4px;font-size:13px;font-weight:800;color:var(--soft)}
+.week i{display:block;width:100%;max-width:44px;background:var(--red);border-radius:8px 8px 3px 3px;min-height:4px}
+.week i.goal{background:var(--ok)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--line);padding:5px;border-radius:16px;margin-top:8px}
+.seg button{border:0;border-radius:12px;min-height:46px;font-weight:800;background:transparent}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--red);box-shadow:0 2px 0 rgba(0,0,0,.12)}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
 .bd{border:2px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px}
 .bd svg{width:34px;height:34px;flex:none}
 .bd.off{opacity:.38;filter:grayscale(1)}
-section{margin-top:22px}
+section{margin-top:26px}
 section h2{font-size:24px;margin-bottom:8px}
-.combo{font-weight:800;color:var(--red)}
+.combo{font-weight:800}
 .muted{color:var(--soft);font-size:14px}
-ul.rev{padding-left:18px;margin:8px 0 0}
-@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
-.pop{animation:pop .3s ease}
+.method{display:grid;gap:10px;margin-top:8px}
+.method div{border-left:5px solid var(--red);padding:4px 0 4px 12px}
+.method b{display:block;font-family:Fredoka,sans-serif;font-size:18px;font-weight:600}
+.plan{display:grid;gap:6px;margin-top:12px}
+.plan>div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:start;font-size:15px;font-weight:700}
+.plan i{display:block;height:14px;border-radius:6px;background:var(--red);margin-top:4px}
+.plan i.y{background:var(--ok)}
+.plan small{display:block;font-size:14px;color:var(--soft);font-weight:700}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.pop{animation:pop .28s ease}
 @media(prefers-reduced-motion:reduce){.pop{animation:none}#bus{transition:none!important}}
 </style>
 </head>
@@ -84,14 +114,15 @@ ul.rev{padding-left:18px;margin:8px 0 0}
 </div></header>
 
 <div class="scene"><div class="route">
-<svg id="road" viewBox="0 0 760 150" role="img" aria-label="Trajet du bus : un arrêt par question">
+<svg viewBox="0 0 760 150" role="img" aria-label="Trajet du bus : cinq étapes, de la révision à l'expression">
   <circle cx="680" cy="34" r="20" fill="#ffcc00"/>
   <g fill="#fff" opacity=".9"><ellipse cx="120" cy="34" rx="38" ry="12"/><ellipse cx="146" cy="26" rx="24" ry="12"/><ellipse cx="470" cy="46" rx="30" ry="10"/><ellipse cx="490" cy="40" rx="18" ry="9"/></g>
   <g style="fill:light-dark(#6fa8c9,#1d3c58)" opacity=".8">
     <rect x="20" y="70" width="40" height="50"/><rect x="66" y="58" width="30" height="62"/><rect x="250" y="64" width="46" height="56"/><rect x="300" y="50" width="22" height="70"/><rect x="306" y="36" width="10" height="16"/><rect x="540" y="62" width="50" height="58"/><rect x="596" y="74" width="34" height="46"/><rect x="700" y="56" width="40" height="64"/>
   </g>
   <rect x="0" y="118" width="760" height="32" style="fill:var(--road)"/>
-  <g id="stops"></g>
+  <g fill="#fff" opacity=".55"><rect x="0" y="133" width="22" height="3"/><rect x="42" y="133" width="22" height="3"/><rect x="84" y="133" width="22" height="3"/><rect x="126" y="133" width="22" height="3"/><rect x="168" y="133" width="22" height="3"/><rect x="210" y="133" width="22" height="3"/><rect x="252" y="133" width="22" height="3"/><rect x="294" y="133" width="22" height="3"/><rect x="336" y="133" width="22" height="3"/><rect x="378" y="133" width="22" height="3"/><rect x="420" y="133" width="22" height="3"/><rect x="462" y="133" width="22" height="3"/><rect x="504" y="133" width="22" height="3"/><rect x="546" y="133" width="22" height="3"/><rect x="588" y="133" width="22" height="3"/><rect x="630" y="133" width="22" height="3"/><rect x="672" y="133" width="22" height="3"/><rect x="714" y="133" width="22" height="3"/></g>
+  <g fill="#fff"><rect x="110" y="94" width="4" height="24"/><circle cx="112" cy="94" r="6"/><rect x="246" y="94" width="4" height="24"/><circle cx="248" cy="94" r="6"/><rect x="382" y="94" width="4" height="24"/><circle cx="384" cy="94" r="6"/><rect x="518" y="94" width="4" height="24"/><circle cx="520" cy="94" r="6"/><rect x="654" y="84" width="4" height="34"/><circle cx="656" cy="84" r="9" fill="#ffcc00"/></g>
   <g id="bus" style="transition:transform .6s cubic-bezier(.3,1.4,.5,1)">
     <ellipse cx="0" cy="124" rx="34" ry="4" fill="#000" opacity=".25"/>
     <rect x="-34" y="66" width="68" height="54" rx="8" fill="#d7263d"/>
@@ -103,27 +134,36 @@ ul.rev{padding-left:18px;margin:8px 0 0}
     <circle cx="-20" cy="120" r="7" fill="#1b1b2f"/><circle cx="-20" cy="120" r="3" fill="#9aa"/><circle cx="20" cy="120" r="7" fill="#1b1b2f"/><circle cx="20" cy="120" r="3" fill="#9aa"/>
   </g>
 </svg>
-</div></div>
+</div>
+<div class="steps" id="steps"><span>Révisions</span><span>Vocab</span><span>Grammaire</span><span>Écoute</span><span>Expression</span></div>
+</div>
 
 <main>
   <div id="app"></div>
 
-  <section id="dash">
-    <div class="stats">
-      <div class="stat"><b id="sLevel">1</b><span>niveau</span></div>
-      <div class="stat"><b id="sWords">0</b><span>mots appris</span></div>
-      <div class="stat"><b id="sBest">0</b><span>meilleure série</span></div>
+  <section>
+    <h2>Mode de réponse</h2>
+    <div class="seg" role="group" aria-label="Mode de réponse">
+      <button id="mChoice" data-mode="choice" aria-pressed="false">Choix</button>
+      <button id="mMix" data-mode="mix" aria-pressed="true">Mélange</button>
+      <button id="mFree" data-mode="free" aria-pressed="false">Libre</button>
     </div>
-    <div class="muted" id="lvlTxt">Niveau 1 · 0 / 50 XP</div>
-    <div class="lvl"><i id="lvlBar" style="width:0%"></i></div>
+    <p class="muted" id="modeTxt" style="margin:8px 0 0"></p>
   </section>
 
-  <section>
-    <h2>Mot du jour</h2>
-    <div class="card wod">
-      <div><h3 id="wodEn">—</h3><div class="hint" id="wodFr"></div><div style="margin-top:6px" id="wodEx"></div></div>
-      <button class="say" id="wodSay" aria-label="Écouter le mot du jour"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Écouter</button>
+  <section id="dash">
+    <h2>Ta progression</h2>
+    <div class="stats">
+      <div class="stat"><b id="sLevel">1</b><span>niveau</span></div>
+      <div class="stat"><b id="sKnown">0</b><span>notions acquises</span></div>
+      <div class="stat"><b id="sSeen">0</b><span>notions vues</span></div>
+      <div class="stat"><b id="sBest">0</b><span>meilleure série</span></div>
     </div>
+    <div class="muted" id="lvlTxt">Niveau 1</div>
+    <div class="lvl"><i id="lvlBar" style="width:0%"></i></div>
+    <h3 style="margin-top:20px;font-size:19px" id="weekTitle">Minutes par jour, 7 derniers jours</h3>
+    <div class="week" id="week"></div>
+    <p class="muted" style="margin:6px 0 0">Barre verte : objectif de 10 minutes atteint.</p>
   </section>
 
   <section>
@@ -131,278 +171,664 @@ ul.rev{padding-left:18px;margin:8px 0 0}
     <div class="badges" id="badges"></div>
   </section>
 
-  <section id="revSec">
-    <h2>À revoir</h2>
-    <div class="muted" id="revTxt">Les mots ratés reviennent dans les défis des jours suivants jusqu'à ce que tu les réussisses.</div>
-    <ul class="rev" id="revList"></ul>
+  <section>
+    <h2>Comment apprendre le mieux</h2>
+    <div class="method">
+      <div><b>10 minutes, tous les jours, à la même heure</b>La régularité compte plus que la durée : 10 minutes par jour valent mieux qu'une heure le dimanche. L'automatisation iPhone sert à ça.</div>
+      <div><b>Réponds sans choix dès que possible</b>Retrouver un mot de mémoire l'ancre beaucoup mieux que le reconnaître dans une liste. Le mode Mélange fait les deux ; passe en Libre quand tu dépasses 80 % de bonnes réponses.</div>
+      <div><b>Fais confiance aux révisions</b>Chaque notion revient après 1, 3, 7, 14 puis 30 jours si tu la réussis, dès le lendemain si tu la rates. Une notion est « acquise » quand elle a tenu deux semaines.</div>
+      <div><b>Parle à voix haute</b>Répète chaque phrase entendue en imitant l'accent. Ça ne prend pas plus de temps et ça entraîne l'oral.</div>
+      <div><b>Ajoute 20 minutes d'anglais « passif »</b>Une série en VO sous-titrée en anglais, un podcast, une vidéo YouTube sur un sujet qui te plaît. C'est là que le B2 se construit.</div>
+    </div>
+    <h3 style="margin-top:20px;font-size:19px">Combien de temps pour passer de B1 à B2 ?</h3>
+    <p class="muted" style="margin:4px 0 0">Ordre de grandeur : environ 150 à 200 heures de pratique (estimation courante des organismes de certification).</p>
+    <div class="plan">
+      <div><span>10 min / jour</span><div><i style="width:100%"></i><small>environ 3 ans : surtout de quoi consolider ton B1</small></div></div>
+      <div><span>10 min + 20 min passif</span><div><i class="y" style="width:38%"></i><small>environ 12 à 15 mois</small></div></div>
+      <div><span>10 min + 45 min passif</span><div><i class="y" style="width:22%"></i><small>environ 7 à 9 mois</small></div></div>
+    </div>
   </section>
-  <p class="muted" id="saveTxt">Progression enregistrée sur cet appareil.</p>
+  <p class="muted" id="saveTxt" style="margin-top:22px">Progression enregistrée sur cet appareil.</p>
 </main>
 
 <script>
 {
-/* ---------- Banque de mots : en|fr|niveau ---------- */
-const RAW = {
-voyage:`airport|aéroport|1;ticket|billet|1;suitcase|valise|1;passport|passeport|1;beach|plage|1;hotel|hôtel|1;map|carte|1;train|train|1;flight|vol|2;luggage|bagages|2;boarding pass|carte d'embarquement|2;departure|départ|2;arrival|arrivée|2;delay|retard|2;booking|réservation|2;customs|douane|3;sightseeing|tourisme|3;jet lag|décalage horaire|3;itinerary|itinéraire|3;currency|monnaie|3`,
-nourriture:`bread|pain|1;water|eau|1;apple|pomme|1;cheese|fromage|1;chicken|poulet|1;rice|riz|1;egg|œuf|1;milk|lait|1;bill|addition|2;spicy|épicé|2;fork|fourchette|2;knife|couteau|2;spoon|cuillère|2;tasty|savoureux|2;dish|plat|2;starter|entrée|3;sweet|sucré|1;sour|acide|3;tip|pourboire|3;leftovers|restes|3`,
-maison:`house|maison|1;kitchen|cuisine|1;bedroom|chambre|1;door|porte|1;window|fenêtre|1;key|clé|1;chair|chaise|1;table|table|1;garden|jardin|1;roof|toit|2;stairs|escalier|2;floor|sol|2;ceiling|plafond|3;drawer|tiroir|3;shelf|étagère|3;sink|évier|3;neighbour|voisin|2;rent|loyer|3`,
-ville:`street|rue|1;shop|magasin|1;bank|banque|1;church|église|1;bridge|pont|2;square|place|2;crossroads|carrefour|3;pavement|trottoir|3;traffic lights|feux|2;town hall|mairie|3;library|bibliothèque|2;bakery|boulangerie|2;pharmacy|pharmacie|1;post office|poste|2`,
-temps:`today|aujourd'hui|1;tomorrow|demain|1;yesterday|hier|1;week|semaine|1;month|mois|1;year|année|1;morning|matin|1;evening|soir|1;night|nuit|1;rain|pluie|1;sun|soleil|1;cloudy|nuageux|2;weather|météo|2;forecast|prévisions|3;storm|orage|2;early|tôt|2;late|tard|2;soon|bientôt|2`,
-verbes:`to eat|manger|1;to drink|boire|1;to sleep|dormir|1;to buy|acheter|1;to sell|vendre|2;to learn|apprendre|1;to teach|enseigner|2;to forget|oublier|2;to remember|se souvenir|2;to borrow|emprunter|3;to lend|prêter|3;to wait|attendre|1;to find|trouver|1;to lose|perdre|2;to choose|choisir|2;to build|construire|2;to break|casser|2;to fix|réparer|3;to share|partager|2;to grow|grandir|3;to sweep|balayer|3;to whisper|chuchoter|3`,
-adjectifs:`big|grand|1;small|petit|1;hot|chaud|1;cold|froid|1;happy|heureux|1;tired|fatigué|1;cheap|bon marché|2;expensive|cher|2;busy|occupé|2;quiet|calme|2;loud|bruyant|2;empty|vide|2;full|plein|2;brave|courageux|2;lazy|paresseux|2;clever|intelligent|2;angry|en colère|2;shy|timide|3;proud|fier|3;worried|inquiet|3;reliable|fiable|3;awkward|gênant|3`,
-travail:`job|emploi|1;office|bureau|1;meeting|réunion|2;boss|patron|1;colleague|collègue|2;salary|salaire|2;deadline|date limite|3;skill|compétence|3;to hire|embaucher|3;holiday|vacances|1;email|courriel|1;task|tâche|2;goal|objectif|2`,
-corps:`head|tête|1;hand|main|1;foot|pied|1;eye|œil|1;mouth|bouche|1;ear|oreille|1;knee|genou|2;shoulder|épaule|2;back|dos|2;tooth|dent|2;throat|gorge|3;elbow|coude|3;ankle|cheville|3`,
-nature:`tree|arbre|1;river|rivière|1;mountain|montagne|1;sea|mer|1;flower|fleur|1;bird|oiseau|1;forest|forêt|2;island|île|2;sky|ciel|1;leaf|feuille|2;wave|vague|2;sand|sable|2;cliff|falaise|3;shell|coquillage|3`
+/* ================= CONTENUS ================= */
+/* Vocabulaire B1 : anglais | français (variantes /) | type | piège (faux ami) */
+const VRAW = `achieve|atteindre/réussir/accomplir|w
+improve|améliorer/s'améliorer/progresser|w
+avoid|éviter|w
+behave|se comporter/se conduire|w
+complain|se plaindre|w
+increase|augmenter/hausser|w
+decrease|diminuer/baisser|w
+earn|gagner (de l'argent)|w
+afford|avoir les moyens|w
+apply for|postuler/postuler à/candidater|w
+borrow|emprunter|w
+lend|prêter|w
+remind|rappeler|w
+suggest|suggérer/proposer|w
+warn|avertir/prévenir/mettre en garde|w
+waste|gaspiller/perdre|w
+skill|compétence/savoir-faire|w
+knowledge|connaissances/savoir|w
+challenge|défi|w
+opportunity|occasion/opportunité/chance|w
+advice|conseils/conseil|w
+issue|problème/question/sujet|w
+healthy|sain/en bonne santé|w
+reliable|fiable|w
+aware|conscient|w
+grateful|reconnaissant|w
+disappointed|déçu|w
+exhausted|épuisé/crevé|w
+confident|confiant/sûr de soi|w
+selfish|égoïste|w
+crowded|bondé/plein de monde|w
+landlord|propriétaire/bailleur|w
+flatmate|colocataire/coloc|w
+neighbourhood|quartier|w
+degree|diplôme/licence|w
+deadline|date limite/échéance|w
+employee|employé/salarié|w
+job interview|entretien d'embauche/entretien|w
+abroad|à l'étranger|w
+to book|réserver|w
+journey|trajet/voyage|w
+weather forecast|prévisions météo/météo|w
+fair|juste/équitable|w
+rude|impoli/grossier|w
+to struggle|avoir du mal/galérer/lutter|w
+to manage to|réussir à/arriver à/parvenir à|w
+to deal with|gérer/s'occuper de/faire face à|w
+to expect|s'attendre à/attendre|w
+to share|partager|w
+to hurt|faire mal/blesser|w
+although|bien que/même si/quoique|c
+however|cependant/pourtant/toutefois|c
+whereas|alors que/tandis que|c
+unless|à moins que/sauf si|c
+therefore|donc/par conséquent|c
+despite|malgré/en dépit de|c
+meanwhile|pendant ce temps/entre-temps|c
+otherwise|sinon/autrement|c
+as long as|tant que/du moment que/pourvu que|c
+even though|même si/bien que|c
+instead of|au lieu de|c
+as soon as|dès que/aussitôt que|c
+give up|abandonner/arrêter/renoncer|pv
+look after|s'occuper de/garder/prendre soin de|pv
+look forward to|avoir hâte de/attendre avec impatience|pv
+find out|découvrir/apprendre/se renseigner|pv
+get on with|s'entendre avec/bien s'entendre avec|pv
+put off|reporter/remettre à plus tard/repousser|pv
+run out of|être à court de/manquer de/ne plus avoir de|pv
+turn down|refuser/baisser|pv
+set up|créer/monter/installer|pv
+carry on|continuer|pv
+come up with|trouver/imaginer/proposer|pv
+break down|tomber en panne/craquer|pv
+pick up|ramasser/aller chercher/passer prendre|pv
+work out|faire du sport/résoudre/trouver/s'entraîner|pv
+get over|se remettre de/surmonter|pv
+grow up|grandir|pv
+show up|arriver/se pointer/venir/se présenter|pv
+call off|annuler|pv
+catch up with|rattraper|pv
+end up|finir par/se retrouver|pv
+hang out|traîner/passer du temps/sortir|pv
+figure out|comprendre/trouver/piger|pv
+fill in|remplir|pv
+sort out|régler/arranger/résoudre/trier|pv
+take up|se mettre à/commencer|pv
+bring up|élever/aborder/évoquer|pv
+get rid of|se débarrasser de|pv
+look up|chercher (dans un dictionnaire)/chercher|pv
+actually|en fait/en réalité|ff|actuellement
+eventually|finalement/au bout du compte/à la fin|ff|éventuellement
+library|bibliothèque|ff|librairie
+sensible|raisonnable/sensé|ff|sensible
+sensitive|sensible|ff|sensé
+currently|actuellement/en ce moment|ff|couramment
+to attend|assister à/participer à|ff|attendre
+to deceive|tromper/duper|ff|décevoir
+to assist|aider/assister (quelqu'un)|ff|assister à
+to resume|reprendre/recommencer|ff|résumer
+to pass an exam|réussir un examen|ff|passer un examen
+journey|trajet/voyage|ff|journée
+lecture|cours magistral/conférence/cours|ff|lecture
+gentle|doux/délicat|ff|gentil
+injury|blessure|ff|injure
+to realise|se rendre compte/comprendre|ff|réaliser (un projet)
+a piece of cake|du gâteau/facile/fastoche|id
+to break the ice|briser la glace|id
+it's raining cats and dogs|il pleut des cordes|id
+to be under the weather|ne pas être en forme/être patraque/être malade|id
+once in a blue moon|tous les trente-six du mois/très rarement|id
+to cost an arm and a leg|coûter les yeux de la tête/coûter une fortune|id
+to make up your mind|se décider/prendre une décision|id
+it's up to you|c'est à toi de décider/c'est toi qui vois/ça dépend de toi|id
+no wonder|pas étonnant/rien d'étonnant|id
+I can't stand it|je ne supporte pas/je ne peux pas le supporter|id
+to get the hang of it|prendre le coup de main/attraper le coup|id
+to keep in touch|garder le contact/rester en contact|id
+to take it easy|se détendre/y aller doucement/se ménager|id
+by the way|au fait/d'ailleurs/à propos|id
+to be fed up with|en avoir marre de/en avoir assez de|id
+to hit the road|prendre la route/se mettre en route|id`;
+const VOC = VRAW.split('\n').map(l => { const [en, fr, t, trap] = l.split('|'); return { id: 'v:' + en, en, fr, t, trap }; });
+const VCAT = { w: 'Mots du quotidien', c: 'Mots de liaison', pv: 'Phrasal verbs', ff: 'Faux amis', id: 'Expressions' };
+const VCATS = ['pv', 'w', 'ff', 'c', 'w', 'id'];
+
+/* Grammaire : thème | phrase avec ___ | réponses (/) | pièges (;) | explication */
+const TOPICS = {
+pp: ['Present perfect ou prétérit', 'Prétérit (I saw) : moment passé terminé et daté (yesterday, last year, in 2019, when…?). Present perfect (I have seen) : lien avec le présent : expérience (ever, never), résultat (just, already, yet), durée jusqu\'à maintenant (for + durée, since + point de départ).'],
+cond: ['Les conditionnels', '1er : If + présent → will (situation probable). 2e : If + prétérit → would (situation imaginaire ; on dit « If I were »). 3e : If + had + participe → would have + participe (regret sur le passé). Vérité générale : If + présent → présent.'],
+mod: ['Les modaux', 'must : obligation ou déduction sûre. have to : obligation extérieure. mustn\'t : interdiction. don\'t have to : pas obligé. should : conseil. can\'t : impossible / déduction négative. could : capacité passée.'],
+comp: ['Comparer', 'Adjectif court + -er than (bigger than) ; long : more … than. Superlatif : the -est / the most. Irréguliers : good, better, best ; bad, worse, worst. Égalité : as … as. Progression : the more…, the more…'],
+pass: ['La voix passive', 'be au temps voulu + participe passé : is built, was built, has been built, will be built. L\'auteur de l\'action s\'introduit par by.'],
+rel: ['Les pronoms relatifs', 'who : personne. which : chose. that : les deux (sans virgule). whose : possession (dont le/la). where : lieu. when : moment. Le pronom complément peut disparaître : the book (that) I\'m reading.'],
+rep: ['Le discours indirect', 'Après said / told, on recule d\'un temps : am → was, will → would, can → could, présent → prétérit, have seen → had seen. tell + personne (told me) ; say sans personne (said that).'],
+ger: ['-ing ou to + verbe ?', '-ing après enjoy, mind, stop, avoid, finish, look forward to, be good at, it\'s worth, et après toute préposition. to + verbe après want, decide, hope, plan, need, would like, manage.'],
+fut: ['Futur et habitudes', 'will : décision immédiate, prédiction d\'opinion. going to : intention, prédiction avec un indice. Présent en -ing : rendez-vous prévu. Présent simple : horaires. used to + verbe : habitude passée. be used to + -ing : être habitué à.'],
+prep: ['Les prépositions', 'interested in, good at, depend on, afraid of, married to, thank for. Temps : at 6, on Monday, in July / in 2007. Lieu : at the airport (un point), in London (une ville).'],
+quant: ['Quantités', 'much + indénombrable (money, time) ; many + dénombrable (people). a little / a few : un peu, quelques-uns (positif). little / few : peu (négatif). some en phrase affirmative, any en négative et question.'],
+tag: ['Question tags', 'On reprend l\'auxiliaire en inversant : phrase positive → tag négatif. You\'re… aren\'t you? She didn\'t… did she? He can… can\'t he? Let\'s… shall we?']
 };
-const WORDS = [];
-for (const [th, s] of Object.entries(RAW)) for (const e of s.split(';')) { const [en, fr, l] = e.split('|'); WORDS.push({ id: en, en, fr, lvl: +l, th }); }
+const GRAW = `pp|I ___ in Toulouse since 2019.|have lived|lived;am living;live|since + point de départ : present perfect.
+pp|She ___ to London last summer.|went|has gone;goes;was going|last summer = moment passé daté : prétérit.
+pp|Have you ever ___ sushi?|eaten|ate;eat;eating|have + participe passé : eat, ate, eaten.
+pp|We have known each other ___ ten years.|for|since;during;from|for + durée, since + point de départ.
+pp|I ___ my homework yet.|haven't finished|didn't finish;don't finish;am not finishing|yet en fin de phrase négative : present perfect.
+pp|When ___ you start learning English?|did|have;do;were|Question sur un moment précis (when) : prétérit.
+pp|He has just ___ the bus.|missed|miss;missing;misses|just + present perfect : ça vient d'arriver.
+pp|I ___ him yesterday at the station.|saw|have seen;see;seen|yesterday : prétérit.
+cond|If it rains tomorrow, we ___ at home.|will stay|would stay;stayed;would have stayed|1er conditionnel : if + présent, will + verbe.
+cond|If I ___ rich, I would travel around the world.|were/was|am;would be;will be|2e conditionnel : if + prétérit (were).
+cond|What would you do if you ___ the lottery?|won|win;would win;have won|2e conditionnel : if + prétérit.
+cond|If you heat ice, it ___.|melts|melted;would melt;will melted|Vérité générale : if + présent, présent.
+cond|I ___ you if I had your number.|would call|will call;called;call|2e conditionnel : would + verbe.
+cond|Unless you hurry, you ___ the train.|will miss|would miss;missed;have missed|unless = if… not, 1er conditionnel.
+cond|If I had known, I ___ come.|would have|will have;would;had|3e conditionnel : would have + participe.
+cond|If I were you, I ___ apologise.|would|will;am;did|If I were you… = pour donner un conseil.
+mod|You ___ wear a seatbelt. It's the law.|must/have to|should;can;might|Obligation forte.
+mod|You ___ see a doctor about that cough.|should/ought to|mustn't;can;would|Conseil : should.
+mod|You ___ smoke in the hospital.|mustn't/must not|don't have to;needn't;shouldn't have|Interdiction : mustn't.
+mod|It's Sunday, you ___ get up early.|don't have to/needn't/don't need to|mustn't;shouldn't;can't|Absence d'obligation, ce n'est pas une interdiction.
+mod|She ___ be at home: the lights are on.|must|can't;should;has to|Déduction presque sûre : must.
+mod|He ___ be tired, he has just slept ten hours.|can't|mustn't;must;doesn't have to|Déduction négative : can't.
+mod|___ I open the window? It's hot in here.|Shall/Can/Could/May|Will;Must;Would|Proposer : Shall I… ?
+mod|I ___ swim when I was five.|could/was able to|can;might;must|Capacité dans le passé : could.
+comp|This exercise is ___ than the last one.|easier|more easy;easyer;the easiest|easy : easier (y devient i).
+comp|It's the ___ film I've ever seen.|best|better;most good;goodest|good, better, best.
+comp|London is ___ expensive than Toulouse.|more|most;much;the more|Adjectif long : more … than.
+comp|She's not as tall ___ her sister.|as|than;like;that|as … as.
+comp|The ___ you practise, the better you get.|more|most;much;many|The more…, the better…
+comp|This is the ___ difficult exam of the year.|most|more;much;very|Superlatif d'un adjectif long : the most.
+comp|He runs ___ than me.|faster|more fast;fastest;more faster|Adjectif court : -er.
+comp|The weather is ___ today than yesterday.|worse|badder;more bad;worst|bad, worse, worst.
+pass|This bridge ___ in 1890.|was built|built;has built;was build|Passif au prétérit : was + participe.
+pass|English ___ all over the world.|is spoken|speaks;is speaking;spoken|Passif au présent : is + participe.
+pass|The results ___ next week.|will be published|will publish;are publishing;will published|Passif au futur : will be + participe.
+pass|My bike ___ last night!|was stolen|stole;has stolen;was stealing|steal, stole, stolen.
+pass|The room ___ every morning.|is cleaned|cleans;is cleaning;cleaned|Passif au présent.
+pass|The letter has already ___.|been sent|sent;be sent;being sent|Present perfect passif : has been + participe.
+rel|The girl ___ lives next door is a nurse.|who/that|which;whose;where|Personne sujet : who.
+rel|The book ___ I'm reading is great.|that/which|who;whose;where|Chose : which ou that.
+rel|That's the town ___ I was born.|where|which;who;when|Lieu : where.
+rel|The man ___ car was stolen called the police.|whose|who;which;that|Possession : whose (dont la voiture).
+rel|I remember the day ___ we met.|when/that|where;which;whose|Moment : when.
+rel|I have a friend ___ speaks Japanese.|who/that|which;whose;what|Personne : who.
+rep|"I'm tired," she said. She said she ___ tired.|was|is;has been;will be|am devient was.
+rep|"I'll call you," he said. He told me he ___ call me.|would|will;can;shall|will devient would.
+rep|They asked me where I ___.|lived|did I live;do I live;have I lived|Question indirecte : pas d'inversion.
+rep|She ___ me to be careful.|told|said;spoke;talked|tell + personne.
+rep|"I can drive," he said. He said he ___ drive.|could|can;could to;was able|can devient could.
+rep|He ___ that he was sorry.|said|told;spoke;asked|say sans complément de personne.
+ger|I enjoy ___ in the sea.|swimming|to swim;swim;swam|enjoy + -ing.
+ger|She decided ___ abroad.|to study|studying;study;studied|decide + to.
+ger|I'm looking forward to ___ you.|seeing|see;to see;saw|look forward to + -ing (to est une préposition).
+ger|He stopped ___ ten years ago and he feels much better.|smoking|to smoke;smoke;smoked|stop + -ing = arrêter de.
+ger|Would you mind ___ the door?|closing|to close;close;closed|mind + -ing.
+ger|I want ___ a new language.|to learn|learning;learn;learned|want + to.
+ger|She's very good at ___.|drawing|to draw;draw;drew|Après une préposition : -ing.
+ger|It's not worth ___ about.|worrying|to worry;worry;worried|it's worth + -ing.
+fut|I ___ play football when I was a child.|used to|use to;am used to;was used to|Habitude passée : used to + verbe.
+fut|I'm used to ___ up early now.|getting|get;got;to get|be used to + -ing.
+fut|Look at those clouds! It ___ rain.|is going to|will;is raining;rains|Prédiction avec un indice : going to.
+fut|I think it ___ be sunny tomorrow.|will|is going;is being;be|Prédiction d'opinion (I think) : will.
+fut|The train ___ at 8:15 tomorrow.|leaves|is leave;will leaving;leaving|Horaire : présent simple.
+fut|I can't come, I ___ my grandparents this weekend.|am visiting|visit;will to visit;visited|Rendez-vous prévu : présent en -ing.
+fut|"The phone's ringing." "OK, I ___ answer it."|will/'ll|am going to;answer;am answering|Décision prise sur le moment : will.
+prep|I'm interested ___ history.|in|on;at;by|interested in.
+prep|She's good ___ maths.|at|in;on;for|good at.
+prep|It depends ___ the weather.|on|of;from;at|depend on.
+prep|I'm afraid ___ spiders.|of|from;by;at|afraid of.
+prep|We arrived ___ the airport at six.|at|to;in;on|arrive at (un point), arrive in (une ville).
+prep|He's married ___ a French woman.|to|with;at;by|married to.
+prep|See you ___ Monday!|on|in;at;by|on + jour.
+prep|I was born ___ 2007.|in|on;at;since|in + année.
+prep|Thank you ___ your help.|for|to;of;about|thank for.
+quant|How ___ money do you have?|much|many;lot;few|money est indénombrable.
+quant|There were very ___ people at the concert, it was nearly empty.|few|little;much;lot|people : dénombrable ; few = peu.
+quant|I have ___ time, let's have a coffee.|a little/some|a few;many;few|time : indénombrable ; a little = un peu.
+quant|There isn't ___ milk left.|any/much|some;many;no|Phrase négative : any.
+quant|Too ___ people came, the room was full.|many|much;lot;little|people : many.
+quant|Can I have ___ water, please?|some|any;many;a few|Demande polie : some.
+tag|You're French, ___?|aren't you|are you;don't you;isn't it|Phrase positive, tag négatif.
+tag|She didn't call, ___?|did she|didn't she;does she;was she|Phrase négative, tag positif.
+tag|Let's go, ___?|shall we|will we;don't we;let we|Let's… shall we?
+tag|He can swim, ___?|can't he|can he;doesn't he;isn't he|On reprend l'auxiliaire can.
+tag|You've finished, ___?|haven't you|didn't you;don't you;aren't you|On reprend have.`;
+const GRA = GRAW.split('\n').map((l, i) => { const [tp, s, a, d, ex] = l.split('|'); return { id: 'g:' + tp + i, tp, s, a: a.split('/'), d: d.split(';'), ex }; });
 
-/* ---------- Phrases : anglais | français | mot à trouver | niveau ---------- */
-const SENT = `I would like a cup of coffee, please.|Je voudrais une tasse de café, s'il vous plaît.|cup|1
-Where is the train station?|Où est la gare ?|station|1
-Can I have the bill, please?|Puis-je avoir l'addition, s'il vous plaît ?|bill|1
-My flight is two hours late.|Mon vol a deux heures de retard.|late|2
-How much does this cost?|Combien ça coûte ?|cost|1
-I am looking for my keys.|Je cherche mes clés.|looking|1
-She has lived here for ten years.|Elle vit ici depuis dix ans.|for|2
-We are going to the beach tomorrow.|Nous allons à la plage demain.|beach|1
-It is raining again today.|Il pleut encore aujourd'hui.|raining|1
-Could you speak more slowly?|Pourriez-vous parler plus lentement ?|slowly|2
-I don't understand this word.|Je ne comprends pas ce mot.|understand|1
-He forgot his umbrella at home.|Il a oublié son parapluie à la maison.|forgot|2
-Turn left at the traffic lights.|Tournez à gauche aux feux.|left|2
-The shop closes at six.|Le magasin ferme à six heures.|closes|1
-I have never been to London.|Je ne suis jamais allé à Londres.|never|2
-We missed the last bus.|Nous avons raté le dernier bus.|missed|2
-This soup is too spicy for me.|Cette soupe est trop épicée pour moi.|spicy|2
-Do you mind if I sit here?|Ça vous dérange si je m'assois ici ?|mind|3
-I am used to waking up early.|J'ai l'habitude de me lever tôt.|used|3
-Let me know when you arrive.|Préviens-moi quand tu arrives.|know|2
-She is better at maths than me.|Elle est meilleure que moi en maths.|better|2
-I can't wait to see you.|J'ai hâte de te voir.|wait|2
-It takes ten minutes to walk there.|Il faut dix minutes pour y aller à pied.|takes|3
-We ran out of milk.|Nous n'avons plus de lait.|ran|3
-He gave up smoking last year.|Il a arrêté de fumer l'an dernier.|gave|3
-The meeting was put off until Monday.|La réunion a été reportée à lundi.|off|3
-I'd rather stay at home tonight.|Je préfère rester à la maison ce soir.|rather|3
-Is breakfast included?|Le petit-déjeuner est-il compris ?|included|2
-My phone battery is almost dead.|La batterie de mon téléphone est presque vide.|almost|2
-Could you take a picture of us?|Pourriez-vous nous prendre en photo ?|picture|1
-I have been waiting for an hour.|J'attends depuis une heure.|waiting|3
-What time does the museum open?|À quelle heure ouvre le musée ?|open|1
-I'm afraid I can't come.|Je crains de ne pas pouvoir venir.|afraid|3
-They live next to the river.|Ils habitent à côté de la rivière.|next|1
-Please fill in this form.|Veuillez remplir ce formulaire.|fill|3
-The room is bigger than I thought.|La chambre est plus grande que je pensais.|bigger|2
-I need to charge my phone.|Je dois recharger mon téléphone.|charge|2
-Keep the change.|Gardez la monnaie.|change|2
-How long have you been learning English?|Depuis combien de temps apprends-tu l'anglais ?|long|3
-Every day I learn something new.|Chaque jour j'apprends quelque chose de nouveau.|learn|1`.split('\n').map((l, i) => { const [en, fr, gap, lv] = l.split('|'); return { id: 's' + i, en, fr, gap, lvl: +lv }; });
+/* Traductions : français | anglais (variantes séparées par #) */
+const TRAW = `Je n'ai pas encore fini mes devoirs.|I haven't finished my homework yet.
+Ça fait trois ans que j'apprends l'anglais.|I've been learning English for three years.#I have learnt English for three years.
+Si j'avais plus de temps, je voyagerais davantage.|If I had more time, I would travel more.
+Tu devrais te coucher plus tôt.|You should go to bed earlier.
+Je cherche un job d'été.|I'm looking for a summer job.
+Elle m'a dit qu'elle était fatiguée.|She told me she was tired.#She said she was tired.
+On n'a plus de pain.|We've run out of bread.#We have no bread left.
+J'ai hâte de partir en vacances.|I'm looking forward to going on holiday.#I can't wait to go on holiday.
+Le musée a été construit au XIXe siècle.|The museum was built in the 19th century.#The museum was built in the nineteenth century.
+C'est le meilleur film que j'aie jamais vu.|It's the best film I've ever seen.#It's the best movie I've ever seen.
+Je n'ai pas les moyens d'acheter ce téléphone.|I can't afford this phone.#I can't afford to buy this phone.
+Peux-tu me rappeler d'appeler ma sœur ?|Can you remind me to call my sister?
+Je m'entends bien avec mes collègues.|I get on well with my colleagues.#I get along well with my colleagues.
+Ils ont annulé le concert à cause de la pluie.|They called off the concert because of the rain.#They cancelled the concert because of the rain.
+Malgré la pluie, nous sommes sortis.|Despite the rain, we went out.#In spite of the rain, we went out.
+Je préfère rester à la maison ce soir.|I'd rather stay at home tonight.#I prefer to stay at home tonight.
+Combien de temps faut-il pour aller à l'aéroport ?|How long does it take to get to the airport?
+Je ne suis jamais allé aux États-Unis.|I've never been to the United States.#I have never been to the USA.
+Quand j'étais petit, je jouais au foot tous les samedis.|When I was a child, I used to play football every Saturday.#When I was little, I played football every Saturday.
+Tu n'es pas obligé de venir.|You don't have to come.
+Je me suis mis au tennis l'an dernier.|I took up tennis last year.#I started playing tennis last year.
+Ce n'est pas la peine de s'inquiéter.|There's no need to worry.#It's not worth worrying.
+Il pleuvait quand je suis sorti.|It was raining when I went out.
+Si tu ne te dépêches pas, tu vas rater le bus.|If you don't hurry, you'll miss the bus.#Unless you hurry, you'll miss the bus.
+Elle a deux ans de plus que moi.|She's two years older than me.#She is two years older than I am.
+J'ai été très déçu par la fin du film.|I was very disappointed by the end of the film.#I was very disappointed with the ending of the film.
+C'est à toi de décider.|It's up to you.
+Je n'ai pas l'habitude de conduire à gauche.|I'm not used to driving on the left.
+Tu aurais dû me le dire.|You should have told me.
+Je t'envoie un message dès que j'arrive.|I'll text you as soon as I arrive.#I'll send you a message as soon as I arrive.
+Ça te dérange si j'ouvre la fenêtre ?|Do you mind if I open the window?
+Je cherche quelqu'un qui parle espagnol.|I'm looking for someone who speaks Spanish.
+Plus je m'entraîne, plus je progresse.|The more I practise, the more I improve.#The more I practice, the better I get.
+J'ai oublié de fermer la porte à clé.|I forgot to lock the door.
+Nous habitons ici depuis 2015.|We have lived here since 2015.#We've been living here since 2015.
+Je me demande s'il viendra.|I wonder if he'll come.#I wonder whether he will come.
+On devrait réserver l'hôtel à l'avance.|We should book the hotel in advance.
+Elle a fini par accepter le poste.|She ended up accepting the job.#She eventually accepted the job.`;
+const TRA = TRAW.split('\n').map((l, i) => { const [fr, en] = l.split('|'); return { id: 't' + i, fr, en: en.split('#') }; });
 
-/* ---------- Utilitaires ---------- */
+/* Lectures B1 : texte + 2 questions (bonne réponse en premier) */
+const READ = [
+{ t: 'A gap year', x: "After finishing school, Léa decided to take a gap year before going to university. She worked in a café in Dublin for six months to save money, then travelled around Australia. At first, she found it hard to understand the Irish accent, but after a few weeks she got used to it. \"The best part was meeting people from all over the world,\" she says. \"My English improved more in one year than in seven years at school.\"",
+  q: [['Why did Léa work in Dublin?', 'To save money for her trip', 'To study at university', 'Because her family lives there', 'To learn how to cook'], ['What was difficult at first?', 'Understanding the accent', 'Finding a job', 'Making friends', 'The weather']] },
+{ t: 'No phones at school', x: "A school in Manchester has banned smartphones for the whole day. Students must leave their phones in lockers when they arrive and can only collect them at 4 pm. The head teacher says that students now talk to each other more during breaks and pay more attention in class. However, some parents are worried because they can't contact their children in an emergency. The school replied that parents can still call the office.",
+  q: [['When can students get their phones back?', 'At the end of the school day', 'At lunchtime', 'Never', 'During breaks'], ['Why are some parents unhappy?', "They can't reach their children directly", 'Phones are too expensive', 'The lockers are dirty', 'Students talk too much']] },
+{ t: 'Second-hand clothes', x: "More and more young people are buying second-hand clothes. Apps make it easy to sell what you no longer wear and to find cheap clothes in good condition. For many teenagers, it's not only about money: the fashion industry produces a lot of pollution, and buying used clothes is a way to reduce waste. Some experts, though, warn that people now buy even more clothes than before, simply because they are cheaper.",
+  q: [['Apart from money, why do teenagers buy second-hand?', 'To reduce waste and pollution', 'Because shops are closed', 'To become famous online', 'Because new clothes are ugly'], ['What are some experts worried about?', 'People are buying more clothes overall', 'The apps are dangerous', 'Second-hand clothes are dirty', 'Prices are going up']] },
+{ t: 'Night trains', x: "Night trains are coming back in Europe. Instead of flying, travellers can fall asleep in Paris and wake up in Vienna or Berlin. The journey takes longer, but you save a night in a hotel and you arrive in the city centre, not at an airport miles away. Tickets are not always cheap, especially if you want a private cabin, so it's a good idea to book several weeks in advance.",
+  q: [['What is one advantage of night trains?', 'You arrive in the city centre', 'They are always cheaper', 'They are faster than planes', "You don't need a ticket"], ['What does the text advise?', 'Booking early', 'Travelling in winter', 'Flying back', 'Buying tickets on the train']] },
+{ t: 'Learning by teaching', x: "Researchers have found that one of the best ways to learn something is to explain it to someone else. When you teach, you have to organise your ideas and find simple words, which quickly shows you what you haven't understood. Students who prepared a lesson for a classmate remembered more a week later than students who simply read their notes again. So next time you revise, try explaining the topic out loud, even to your cat!",
+  q: [['Why does teaching help you learn?', "It shows you what you haven't understood", 'It is faster than reading', "You don't need notes", 'Cats are good listeners'], ['What did the researchers compare?', 'Preparing a lesson and rereading notes', 'Studying in the morning and at night', 'Writing and typing', 'Working alone and in groups']] },
+{ t: 'A difficult flatmate', x: "Tom moved into a shared flat in Bristol last September. He gets on well with two of his flatmates, but the third one, Jake, never does the washing-up and plays loud music late at night. Tom didn't want to start an argument, so at first he said nothing. In the end, they had a house meeting and agreed on a cleaning rota and \"quiet hours\" after 11 pm. Since then, things have been much better.",
+  q: [['What was the problem with Jake?', 'He was messy and noisy', "He didn't pay the rent", 'He was never at home', 'He smoked inside'], ['How did they solve the problem?', 'They agreed on rules together', 'Jake moved out', 'Tom found another flat', 'They called the landlord']] }
+];
+
+/* ================= OUTILS ================= */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const today = () => dayKey(new Date());
-const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); };
+const dk = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const parseDay = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (s, n) => { const d = parseDay(s); d.setDate(d.getDate() + n); return dk(d); };
+const today = () => dk(new Date());
+const dayNum = s => Math.round((parseDay(s) - new Date(2026, 0, 1)) / 864e5);
 function rng(seed) { let a = 0; for (const c of seed) a = Math.imul(a ^ c.charCodeAt(0), 2654435761) >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const shuffle = (arr, r) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim();
-function lev(a, b) { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
-const levelOf = xp => Math.floor(Math.sqrt(xp / 50)) + 1;
-const xpFor = l => 50 * (l - 1) ** 2;
-const tierOf = l => l <= 2 ? 1 : l <= 5 ? 2 : 3;
+const expand = s => s.replace(/[’‘]/g, "'").replace(/\bwon't\b/gi, 'will not').replace(/\bcan't\b/gi, 'can not').replace(/\bcannot\b/gi, 'can not').replace(/\bshan't\b/gi, 'shall not').replace(/n't\b/gi, ' not').replace(/'m\b/gi, ' am').replace(/'re\b/gi, ' are').replace(/'ve\b/gi, ' have').replace(/'ll\b/gi, ' will').replace(/'d\b/gi, ' would');
+const norm = s => expand(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
+const strip = s => s.replace(/^(to|the|a|an|le|la|les|l'|un|une|des|du|se|s'|de|d')\s*/g, '').trim();
+function lev(a, b) { if (Math.abs(a.length - b.length) > 6) return 99; let p = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; }
+function variants(alt) { const out = [alt.replace(/\s*\([^)]*\)/g, ''), alt.replace(/[()]/g, '')]; return [...new Set(out.map(norm).flatMap(x => [x, strip(x)]))].filter(Boolean); }
+/* 'ok' | 'near' | 'no' */
+function match(input, alts, mode) {
+  const v = norm(input); if (!v) return 'no';
+  const loose = mode === 'voc', vs = loose ? [v, strip(v)] : [v];
+  let best = 99, len = 1;
+  for (const a of alts) for (const x of variants(a).filter(x => loose || x === norm(a.replace(/\s*\([^)]*\)/g, '')) || x === norm(a.replace(/[()]/g, '')))) for (const y of vs) { if (x === y) return 'ok'; const d = lev(x, y); if (d < best) { best = d; len = x.length; } }
+  const tol = mode === 'sent' ? Math.max(1, Math.round(len * .05)) : mode === 'gap' ? (len >= 8 ? 1 : 0) : len >= 12 ? 2 : len >= 5 ? 1 : 0;
+  return best <= tol ? 'near' : 'no';
+}
+/* mots attendus manquants (pour la dictée) */
+function diffWords(expected, got) {
+  const E = expected.split(' '), a = E.map(w => norm(w)), b = norm(got).split(' ');
+  const L = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const ok = new Set(); let i = 0, j = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { ok.add(i); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
+  return E.map((w, k) => ok.has(k) ? esc(w) : `<mark>${esc(w)}</mark>`).join(' ');
+}
+const levelOf = xp => Math.floor(Math.sqrt(xp / 60)) + 1;
+const xpFor = l => 60 * (l - 1) ** 2;
+const STEP = ['Révisions', 'Vocabulaire', 'Grammaire', 'Écoute', 'Expression'];
+const GAPS = [0, 1, 3, 7, 14, 30];
 
-/* ---------- Voix anglaise ---------- */
+/* ================= VOIX ================= */
 let voice = null;
-function pickVoice() { try { const vs = speechSynthesis.getVoices(); voice = vs.find(v => v.lang === 'en-GB') || vs.find(v => /^en/.test(v.lang)) || null; } catch (e) { } }
+function pickVoice() { try { const vs = speechSynthesis.getVoices(); voice = vs.find(v => v.lang === 'en-GB' && /Daniel|Kate|Serena|Google/.test(v.name)) || vs.find(v => v.lang === 'en-GB') || vs.find(v => /^en/.test(v.lang)) || null; } catch (e) { } }
 try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) { }
 const canSpeak = (() => { try { return 'speechSynthesis' in window; } catch (e) { return false; } })();
-function speak(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/^to /, '')); u.lang = 'en-GB'; if (voice) u.voice = voice; u.rate = .9; speechSynthesis.speak(u); } catch (e) { } }
+function speak(t, slow) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/^to /, '')); u.lang = 'en-GB'; if (voice) u.voice = voice; u.rate = slow ? .7 : .92; speechSynthesis.speak(u); } catch (e) { } }
 const SAY = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 
-/* ---------- État ---------- */
-const BLANK = { xp: 0, streak: 0, best: 0, lastDay: '', days: 0, perfect: 0, learned: [], review: [] };
-let P = { ...BLANK };          // progression durable
-let S = null;                  // session en cours
-const N = 10;                  // questions par jour
-
-function loadLocal() { try { const j = JSON.parse(localStorage.getItem('adj-progress') || 'null'); if (j) P = { ...BLANK, ...j }; } catch (e) { } }
-let db = null, docRef = null, dbReady = false;
+/* ================= ÉTAT ================= */
+const BLANK = { xp: 0, streak: 0, best: 0, lastDay: '', days: 0, perfect: 0, mode: 'mix', srs: {}, log: {} };
+let P = { ...BLANK, srs: {}, log: {} };
+let S = null;
+function adopt(j) { const c = JSON.parse(JSON.stringify(j || {})); delete c.learned; delete c.review; return { ...BLANK, ...c, srs: c.srs || {}, log: c.log || {} }; }
+function loadLocal() { try { const j = JSON.parse(localStorage.getItem('adj-progress') || 'null'); if (j) P = adopt(j); } catch (e) { } }
+let docRef = null, dbReady = false;
 function save() {
   try { localStorage.setItem('adj-progress', JSON.stringify(P)); } catch (e) { }
-  if (docRef && dbReady) docRef.set(JSON.parse(JSON.stringify(P))).then(() => { $('saveTxt').textContent = 'Progression enregistrée dans ton compte : elle te suit sur tous tes appareils.'; }).catch(() => { $('saveTxt').textContent = 'Progression enregistrée sur cet appareil (compte injoignable).'; });
+  if (docRef && dbReady) docRef.set(JSON.parse(JSON.stringify(P))).then(() => { $('saveTxt').textContent = 'Progression enregistrée dans ton compte : elle te suit sur tous tes appareils.'; }).catch(() => { $('saveTxt').textContent = 'Progression enregistrée sur cet appareil (compte injoignable pour l\'instant).'; });
+}
+const W = id => VOC.find(x => x.id === id);
+const G = id => GRA.find(x => x.id === id);
+const T = id => TRA.find(x => x.id === id);
+const fill = g => g.s.replace('___', g.a[0]);
+
+/* ================= FABRIQUE DES QUESTIONS ================= */
+function wantFree(r) { return P.mode === 'free' ? true : P.mode === 'choice' ? false : r() < .5; }
+function vocabQ(id, r, st, forceF) {
+  const w = W(id);
+  const fs = w.t === 'ff' ? ['en2fr', 'en2fr', 'fr2en'] : canSpeak ? ['fr2en', 'en2fr', 'listen', 'fr2en'] : ['fr2en', 'en2fr'];
+  const f = forceF || fs[Math.floor(r() * fs.length)];
+  const field = f === 'fr2en' ? 'en' : 'fr';
+  const others = shuffle(VOC.filter(x => x.id !== id && x.t === w.t), r).concat(shuffle(VOC.filter(x => x.t !== w.t), r));
+  let opts = others.slice(0, 3).map(x => x[field].split('/')[0]);
+  if (f === 'en2fr' && w.trap) opts = [w.trap, ...opts.slice(0, 2)];
+  return { k: 'voc', id, f, st, free: wantFree(r), opts: shuffle([w[field].split('/')[0], ...opts], r) };
+}
+function gramQ(id, r, st, spot) {
+  const g = G(id);
+  if (spot) { const right = r() < .45; const word = right ? g.a[0] : g.d[Math.floor(r() * g.d.length)]; return { k: 'spot', id, st, right, shown: g.s.replace('___', word) }; }
+  return { k: 'gap', id, st, free: wantFree(r), opts: shuffle([g.a[0], ...g.d.slice(0, 3)], r) };
+}
+function transQ(id, r, st) {
+  const t = T(id), words = t.en[0].replace(/[.?!,]/g, '').split(' ');
+  if (words.length <= 9 && r() < .35) return { k: 'order', id, st, opts: shuffle(words, r) };
+  return { k: 'trans', id, st };
+}
+function qFor(id, r, st) { return id.startsWith('v:') ? vocabQ(id, r, st) : id.startsWith('g:') ? gramQ(id, r, st, r() < .2) : transQ(id, r, st); }
+function freshFirst(list, r) { const a = shuffle(list.filter(x => !P.srs[x.id]), r), b = shuffle(list.filter(x => P.srs[x.id]), r).sort((x, y) => P.srs[x.id].b - P.srs[y.id].b); return a.concat(b); }
+
+function buildSession(day, practice) {
+  const r = rng(day + (practice ? ':' + Date.now() : ''));
+  const n = dayNum(day);
+  const qs = [], used = new Set();
+  const take = (list, k) => { const out = []; for (const x of list) { if (out.length >= k) break; if (!used.has(x.id)) { used.add(x.id); out.push(x); } } return out; };
+  if (practice) {
+    for (const x of take(shuffle(VOC, r), 4)) qs.push(vocabQ(x.id, r, 1));
+    for (const x of take(shuffle(GRA, r), 4)) qs.push(gramQ(x.id, r, 2, r() < .25));
+    if (canSpeak) for (const x of take(shuffle(GRA.filter(g => !g.s.includes('"')), r), 1)) qs.push({ k: 'dict', text: fill(x), st: 3 });
+    for (const x of take(shuffle(TRA, r), 2)) qs.push(transQ(x.id, r, 4));
+    const rd = READ[Math.floor(r() * READ.length)]; qs.push({ k: 'read', ri: READ.indexOf(rd), qi: Math.floor(r() * 2), st: 4, opts: null });
+    return finalize(qs, r, day, true);
+  }
+  // 1. Révisions : notions dont la date de retour est arrivée
+  const due = shuffle(Object.entries(P.srs).filter(([id, s]) => s.due <= day && (W(id) || G(id) || T(id))), r).sort((a, b) => a[1].due < b[1].due ? -1 : 1).slice(0, 5);
+  for (const [id] of due) { used.add(id); qs.push(qFor(id, r, 0)); }
+  // 2. Vocabulaire : catégorie du jour + mélange
+  const cat = VCATS[n % VCATS.length];
+  const nv = 5 + Math.max(0, 3 - due.length);
+  for (const x of take(freshFirst(VOC.filter(v => v.t === cat), r), 3)) qs.push(vocabQ(x.id, r, 1));
+  for (const x of take(freshFirst(VOC.filter(v => v.t !== cat), r), nv - 3)) qs.push(vocabQ(x.id, r, 1));
+  // 3. Grammaire : point du jour (fiche + 4 questions) + 1 autre point
+  const tks = Object.keys(TOPICS), tp = tks[n % tks.length];
+  qs.push({ k: 'rule', tp, st: 2 });
+  const gt = take(freshFirst(GRA.filter(g => g.tp === tp), r), 4);
+  gt.forEach((g, i) => qs.push(gramQ(g.id, r, 2, i === 3)));
+  for (const g of take(freshFirst(GRA.filter(x => x.tp !== tp), r), 5 - gt.length)) qs.push(gramQ(g.id, r, 2, false));
+  // 4. Écoute : 2 dictées + 1 mot à reconnaître
+  if (canSpeak) {
+    const pool = shuffle([...GRA.map(fill), ...TRA.map(t => t.en[0])], r).filter(s => s.split(' ').length <= 10 && !s.includes('"')).slice(0, 2);
+    for (const text of pool) qs.push({ k: 'dict', text, st: 3 });
+    for (const x of take(freshFirst(VOC, r), 1)) qs.push(vocabQ(x.id, r, 3, 'listen'));
+  } else for (const x of take(freshFirst(VOC, r), 2)) qs.push(vocabQ(x.id, r, 3, 'en2fr'));
+  // 5. Expression : lecture un jour sur deux, sinon traductions
+  if (n % 2 === 0) { const ri = Math.floor(n / 2) % READ.length; qs.push({ k: 'read', ri, qi: 0, st: 4 }, { k: 'read', ri, qi: 1, st: 4 }); for (const t of take(freshFirst(TRA, r), 1)) qs.push({ k: 'trans', id: t.id, st: 4 }); }
+  else { const ts = take(freshFirst(TRA, r), 3); ts.forEach((t, i) => qs.push(i === 2 ? transQ(t.id, r, 4) : { k: 'trans', id: t.id, st: 4 })); }
+  return finalize(qs, r, day, false);
+}
+function finalize(qs, r, day, practice) {
+  for (const q of qs) if (q.k === 'read' && !q.opts) { const Q = READ[q.ri].q[q.qi]; q.opts = shuffle(Q.slice(1), r); }
+  return { v: 2, day, practice, qs, i: 0, score: 0, total: qs.filter(q => q.k !== 'rule').length, combo: 0, gained: 0, answered: false, built: [], typed: '', last: null, t0: Date.now() };
 }
 
-/* ---------- Construction du défi du jour ---------- */
-function buildSession(seedDay, practice) {
-  const r = rng(seedDay + (practice ? ':p' + Date.now() : ''));
-  const tier = tierOf(levelOf(P.xp));
-  const pool = WORDS.filter(w => w.lvl <= tier);
-  const fresh = shuffle(pool.filter(w => !P.learned.includes(w.id)), r);
-  const known = shuffle(pool.filter(w => P.learned.includes(w.id)), r);
-  const rev = P.review.map(id => WORDS.find(w => w.id === id)).filter(Boolean).slice(0, 3);
-  const words = [...rev, ...fresh, ...known].filter((w, i, a) => a.indexOf(w) === i);
-  const sents = shuffle(SENT.filter(s => s.lvl <= tier), r);
-  const plan = shuffle(['fr2en', 'en2fr', 'listen', 'gap', 'order', 'spell', 'fr2en', 'gap', 'order', 'spell'], r).map(k => k === 'listen' && !canSpeak ? 'en2fr' : k);
-  let wi = 0, si = 0;
-  const qs = plan.map(k => {
-    if (k === 'gap' || k === 'order') {
-      const s = sents[si++ % sents.length];
-      if (k === 'gap') { const others = shuffle(SENT.filter(x => x.gap !== s.gap).map(x => x.gap), r).slice(0, 3); return { k, sid: s.id, opts: shuffle([s.gap, ...others], r) }; }
-      return { k, sid: s.id, opts: shuffle(s.en.replace(/[.?!,]/g, '').split(' '), r) };
-    }
-    const w = words[wi++ % words.length];
-    const same = shuffle(pool.filter(x => x.id !== w.id && x.th === w.th), r);
-    const any = shuffle(pool.filter(x => x.id !== w.id && x.th !== w.th), r);
-    const d = [...same, ...any].slice(0, 3);
-    const field = k === 'en2fr' ? 'fr' : 'en';
-    return { k, wid: w.id, opts: k === 'spell' ? [] : shuffle([w, ...d], r).map(x => x[field]) };
-  });
-  return { day: seedDay, practice: !!practice, qs, i: 0, score: 0, combo: 0, gained: 0, answered: false, built: [], typed: '', last: null };
-}
-
-/* ---------- Rendu ---------- */
+/* ================= RENDU D'UNE QUESTION ================= */
 const app = $('app');
-const W = id => WORDS.find(w => w.id === id);
-const ST = id => SENT.find(s => s.id === id);
-const KIND = { fr2en: 'Traduis en anglais', en2fr: 'Traduis en français', listen: 'Écoute et choisis', gap: 'Complète la phrase', order: 'Remets la phrase dans l\'ordre', spell: 'Écris le mot en anglais' };
-
-function answerOf(q) { if (q.k === 'gap') return ST(q.sid).gap; if (q.k === 'order') return ST(q.sid).en.replace(/[.?!,]/g, ''); const w = W(q.wid); return q.k === 'en2fr' ? w.fr : w.en; }
-
+function answerOf(q) {
+  if (q.k === 'voc') { const w = W(q.id); return (q.f === 'fr2en' || (q.f === 'listen' && q.free) ? w.en : w.fr).split('/'); }
+  if (q.k === 'gap') return G(q.id).a;
+  if (q.k === 'read') return [READ[q.ri].q[q.qi][1]];
+  if (q.k === 'dict') return [q.text];
+  return T(q.id).en;
+}
+const LABEL = { voc: { fr2en: 'Traduis en anglais', en2fr: 'Que veut dire… ?', listen: 'Écoute' }, gap: 'Complète la phrase', spot: 'Correcte ou pas ?', dict: 'Dictée', trans: 'Traduis la phrase', order: 'Remets la phrase dans l\'ordre', read: 'Lecture', rule: 'Point de grammaire du jour' };
+function head(q) {
+  const lab = q.k === 'voc' ? LABEL.voc[q.f] : LABEL[q.k];
+  const tag = q.k === 'voc' ? VCAT[W(q.id).t] : (q.k === 'gap' || q.k === 'spot') ? TOPICS[G(q.id).tp][0] : '';
+  const nr = S.qs.slice(0, S.i + 1).filter(x => x.k !== 'rule').length;
+  return `<div class="kind"><span>${S.practice ? 'Entraînement · ' : ''}${STEP[q.st]} · ${lab}</span><em>${q.k === 'rule' ? '' : nr + ' / ' + S.total}${tag ? ' · ' + esc(tag) : ''}</em></div>`;
+}
+function choiceBtns(q, opts, ans) {
+  const done = S.answered;
+  return `<div class="choices ${opts.some(o => o.length > 26) ? 'one' : ''}">${opts.map((o, j) => { let c = ''; if (done) { if (ans.includes(o)) c = 'good'; else if (S.last && S.last.pick === o) c = 'bad'; } return `<button class="ch ${c}" data-ch="${j}" ${done ? 'disabled' : ''}>${esc(o)}</button>`; }).join('')}</div>`;
+}
+function freeBox(ph, area) {
+  const d = S.answered ? 'disabled' : '';
+  return area ? `<textarea class="free" id="free" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="${ph}" ${d}>${esc(S.typed)}</textarea>`
+    : `<input class="free" id="free" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${ph}" value="${esc(S.typed)}" ${d}>`;
+}
 function renderQ() {
   const q = S.qs[S.i], done = S.answered;
-  let body = '';
-  if (q.k === 'fr2en') body = `<div class="q">« ${esc(W(q.wid).fr)} »</div>`;
-  if (q.k === 'en2fr') body = `<div class="q">${esc(W(q.wid).en)}</div><button class="say" data-say="${esc(W(q.wid).en)}">${SAY}Écouter</button>`;
-  if (q.k === 'listen') body = `<div class="q">Quel mot entends-tu ?</div><button class="say" data-say="${esc(W(q.wid).en)}">${SAY}Réécouter</button>`;
-  if (q.k === 'gap') { const s = ST(q.sid); const shown = s.en.replace(new RegExp('\\b' + s.gap + '\\b'), done ? s.gap.toUpperCase() : '_____'); body = `<div class="q">${esc(shown)}</div><div class="hint">${esc(s.fr)}</div>`; }
-  if (q.k === 'order') { const s = ST(q.sid); body = `<div class="q" style="font-size:22px">« ${esc(s.fr)} »</div><div class="build" id="build">${S.built.map((t, j) => `<button class="chip" data-un="${j}" ${done ? 'disabled' : ''}>${esc(q.opts[t])}</button>`).join('') || '<span class="hint" style="padding:10px">Touche les mots dans l\'ordre…</span>'}</div><div class="bank">${q.opts.map((t, j) => `<button class="chip ${S.built.includes(j) ? 'used' : ''}" data-pick="${j}" ${done ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div>`; }
-  if (q.k === 'spell') { const w = W(q.wid); body = `<div class="q">« ${esc(w.fr)} »</div><button class="say" data-say="${esc(w.en)}">${SAY}Indice audio</button><input class="spell" id="spell" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Tape ta réponse" value="${esc(S.typed)}" ${done ? 'disabled' : ''}>`; }
-  if (q.opts.length && q.k !== 'order') {
-    const ans = answerOf(q);
-    body += `<div class="choices">${q.opts.map((o, j) => { let c = ''; if (done) { if (o === ans) c = 'good'; else if (S.last && S.last.pick === o) c = 'bad'; } return `<button class="ch ${c}" data-ch="${j}" ${done ? 'disabled' : ''}>${esc(o)}</button>`; }).join('')}</div>`;
+  let b = '';
+  const canToggle = (q.k === 'voc' || q.k === 'gap') && !done;
+  if (q.k === 'rule') {
+    const [t, x] = TOPICS[q.tp];
+    b = `<div class="q">${esc(t)}</div><div class="text">${esc(x)}</div><p class="hint" style="margin:0">Lis la règle, puis 4 à 5 questions pour la mettre en pratique.</p><button class="go" id="next">Compris, on y va</button>`;
   }
-  let fb = '';
-  if (done) {
-    const L = S.last;
-    if (L.ok) fb = `<div class="fb good pop">${L.near ? 'Presque parfait ! Orthographe : ' : 'Bravo ! '}<b>${esc(answerOf(q))}</b> · +${L.xp} XP${S.combo >= 3 ? ` <span class="combo">· combo ×${S.combo}</span>` : ''}</div>`;
-    else fb = `<div class="fb bad pop">La bonne réponse : <b>${esc(q.k === 'order' ? ST(q.sid).en : answerOf(q))}</b>${q.k === 'gap' || q.k === 'order' ? '' : ` <span class="muted">(${esc(W(q.wid).en)} = ${esc(W(q.wid).fr)})</span>`}</div>`;
+  if (q.k === 'voc') {
+    const w = W(q.id);
+    if (q.f === 'fr2en') b = `<div class="q">« ${esc(w.fr.split('/')[0])} »</div>`;
+    if (q.f === 'en2fr') b = `<div class="q">${esc(w.en)}</div><button class="say" data-say="${esc(w.en)}">${SAY}Écouter</button>${w.t === 'ff' ? '<div class="hint" style="margin-top:6px">Attention, faux ami possible.</div>' : ''}`;
+    if (q.f === 'listen') b = `<div class="q">${q.free ? 'Écris ce que tu entends' : 'Que veut dire ce que tu entends ?'}</div><button class="say" data-say="${esc(w.en)}">${SAY}Réécouter</button>`;
+    b += q.free ? freeBox(q.f === 'en2fr' || (q.f === 'listen' && !q.free) ? 'En français…' : q.f === 'listen' ? 'En anglais…' : 'In English…') : choiceBtns(q, q.opts, answerOf(q).slice(0, 1));
   }
-  const needBtn = q.k === 'order' || q.k === 'spell';
-  const btn = done ? `<button class="go" id="next">${S.i + 1 < S.qs.length ? 'Arrêt suivant' : 'Terminus !'}</button>` : needBtn ? `<button class="go" id="check" ${q.k === 'order' && S.built.length !== q.opts.length ? 'disabled' : ''}>Vérifier</button>` : '';
-  app.innerHTML = `<div class="card"><div class="kind">${S.practice ? 'Entraînement libre · ' : ''}Question ${S.i + 1} / ${S.qs.length} · ${KIND[q.k]}</div>${body}${fb}${btn}</div>`;
-  if (q.k === 'spell' && !done) { const i = $('spell'); i.focus({ preventScroll: true }); }
-  moveBus(S.i + (done ? 1 : 0));
+  if (q.k === 'gap') {
+    const g = G(q.id);
+    b = `<div class="q s">${esc(done ? g.s.replace('___', g.a[0].toUpperCase()) : g.s.replace('___', '_____'))}</div>` + (q.free ? freeBox('Le ou les mots manquants') : choiceBtns(q, q.opts, [g.a[0]]));
+  }
+  if (q.k === 'spot') {
+    b = `<div class="q s">${esc(q.shown)}</div>` + choiceBtns(q, ['Correcte', 'Incorrecte'], [q.right ? 'Correcte' : 'Incorrecte']);
+  }
+  if (q.k === 'dict') b = `<div class="q s">Écoute et écris la phrase.</div><button class="say" data-say="${esc(q.text)}">${SAY}Écouter</button> <button class="say" data-slow="${esc(q.text)}">${SAY}Lentement</button>` + freeBox('Écris ce que tu entends…', true);
+  if (q.k === 'trans') b = `<div class="q s">« ${esc(T(q.id).fr)} »</div>` + freeBox('In English…', true);
+  if (q.k === 'order') {
+    const t = T(q.id);
+    b = `<div class="q s">« ${esc(t.fr)} »</div><div class="build">${S.built.map((x, j) => `<button class="chip" data-un="${j}" ${done ? 'disabled' : ''}>${esc(q.opts[x])}</button>`).join('') || '<span class="hint" style="padding:10px">Touche les mots dans l\'ordre…</span>'}</div><div class="bank">${q.opts.map((x, j) => `<button class="chip ${S.built.includes(j) ? 'used' : ''}" data-pick="${j}" ${done ? 'disabled' : ''}>${esc(x)}</button>`).join('')}</div>`;
+  }
+  if (q.k === 'read') {
+    const R = READ[q.ri], Q = R.q[q.qi];
+    b = `<div class="q s">${esc(R.t)}</div><div class="text">${esc(R.x)}</div><button class="say" data-say="${esc(R.x)}">${SAY}Écouter le texte</button><div class="q s" style="margin-top:14px">${esc(Q[0])}</div>` + choiceBtns(q, q.opts, [Q[1]]);
+  }
+  if (canToggle) b += q.free ? `<button class="link" id="toChoice">Voir les choix (indice, 5 XP)</button>` : `<button class="link" id="toFree">Répondre sans choix (+5 XP)</button>`;
+  if (done) b += feedback(q);
+  const needCheck = q.free && (q.k === 'voc' || q.k === 'gap') || q.k === 'dict' || q.k === 'trans' || q.k === 'order';
+  if (q.k !== 'rule') {
+    if (done && !S.last.self) b += `<button class="go" id="next">${S.i + 1 < S.qs.length ? 'Suivant' : 'Terminus !'}</button>`;
+    else if (!done && needCheck) b += `<button class="go" id="check" ${q.k === 'order' && S.built.length !== q.opts.length ? 'disabled' : ''}>Vérifier</button>`;
+  }
+  app.innerHTML = `<div class="card">${head(q)}${b}</div>`;
+  const f = $('free'); if (f && !done) f.focus({ preventScroll: true });
+  moveBus();
+}
+function feedback(q) {
+  const L = S.last, xp = L.xp ? ` · +${L.xp} XP${S.combo >= 3 ? ` <span class="combo">· série ×${S.combo}</span>` : ''}` : '';
+  if (L.self) return `<div class="fb mid pop">Ta réponse : <b>${esc(L.typed || '—')}</b><span class="ex">Modèle : <b>${esc(answerOf(q)[0])}</b>${answerOf(q).length > 1 ? `<br>Aussi possible : ${esc(answerOf(q).slice(1).join(' / '))}` : ''}</span><span class="ex">Compare et note-toi honnêtement :</span></div><div class="row3"><button class="g" data-self="ok">J'avais bon</button><button class="m" data-self="mid">Presque</button><button class="b" data-self="no">Raté</button></div>`;
+  let extra = '';
+  if (q.k === 'voc') { const w = W(q.id); extra = `<span class="ex">${esc(w.en)} = ${esc(w.fr.replace(/\//g, ', '))}${w.trap ? ` (et pas « ${esc(w.trap)} »)` : ''}</span>`; }
+  if (q.k === 'gap' || q.k === 'spot') { const g = G(q.id); extra = `<span class="ex">${q.k === 'spot' ? '✔ ' + esc(fill(g)) + '<br>' : ''}${esc(g.ex || '')}</span>`; }
+  if (q.k === 'dict') extra = `<span class="ex">${diffWords(q.text, L.typed || '')}</span>${L.ok ? '' : '<span class="ex">En surligné : les mots manqués.</span>'}`;
+  if (q.k === 'order' || q.k === 'trans') extra = `<span class="ex">${esc(T(q.id).en[0])}</span>`;
+  if (q.k === 'read' && !L.ok) extra = `<span class="ex">Réponse : ${esc(READ[q.ri].q[q.qi][1])}</span>`;
+  const over = L.canOverride ? `<button class="link" data-self="ok" style="display:block">En fait j'avais bon (synonyme)</button>` : '';
+  if (L.mid) return `<div class="fb mid pop">Presque !${xp}${extra}</div>`;
+  if (L.ok) return `<div class="fb good pop">${L.near ? 'Bien, attention à l\'orthographe' : 'Bravo !'}${L.near ? ` : <b>${esc(answerOf(q)[0])}</b>` : ''}${xp}${extra}</div>`;
+  return `<div class="fb bad pop">${q.k === 'voc' || q.k === 'gap' ? `Réponse : <b>${esc(answerOf(q)[0])}</b>` : 'Pas cette fois.'}${extra}</div>${over}`;
 }
 
-function grade(ok, extra) {
+/* ================= NOTATION ================= */
+function srs(id, res) {
+  if (!id || !(W(id) || G(id) || T(id))) return;
+  const s = P.srs[id] || { b: 0, due: today() };
+  if (res === 'ok') s.b = Math.min(5, s.b + 1); else if (res === 'no') s.b = 0;
+  s.due = addDays(today(), res === 'ok' ? GAPS[s.b] : 1);
+  P.srs[id] = s;
+}
+function grade(res, extra) {
   const q = S.qs[S.i];
   S.answered = true;
-  if (ok) { S.combo++; S.score++; } else S.combo = 0;
-  const xp = ok ? 10 + Math.min(10, Math.max(0, S.combo - 1) * 2) : 0;
-  S.gained += xp;
-  S.last = { ok, xp, ...extra };
-  if (q.wid) {
-    if (ok) { if (!P.learned.includes(q.wid)) P.learned.push(q.wid); P.review = P.review.filter(x => x !== q.wid); }
-    else { if (!P.review.includes(q.wid)) P.review.push(q.wid); P.learned = P.learned.filter(x => x !== q.wid); }
-  }
-  if (ok && q.k === 'gap' || ok && q.k === 'order') { /* phrases : seul le résultat compte */ }
-  P.xp += xp;
-  renderQ(); renderDash();
-  if (ok && (q.k === 'fr2en' || q.k === 'spell' || q.k === 'listen')) speak(W(q.wid).en);
-  if (q.k === 'order' || q.k === 'gap') speak(ST(q.sid).en);
+  const ok = res === 'ok';
+  if (ok) { S.combo++; S.score++; } else if (res === 'no') S.combo = 0;
+  const base = q.hint ? 5 : (q.free || q.k === 'trans' || q.k === 'dict') ? 15 : 10;
+  const xp = ok ? base + Math.min(10, Math.max(0, S.combo - 2) * 2) : res === 'mid' ? 7 : 0;
+  S.gained += xp; P.xp += xp;
+  S.last = { ok, mid: res === 'mid', xp, ...extra };
+  if (q.k !== 'dict' && q.k !== 'read') srs(q.id, res);
+  renderQ(); renderDash(); save();
+  if (q.k === 'voc' && ok) speak(W(q.id).en);
+  if (q.k === 'gap' || q.k === 'spot') speak(fill(G(q.id)));
+  if (q.k === 'order') speak(T(q.id).en[0]);
 }
-
+function check() {
+  const q = S.qs[S.i];
+  if (q.k === 'order') { const got = S.built.map(j => q.opts[j]).join(' '); return grade(T(q.id).en.some(e => norm(e) === norm(got)) ? 'ok' : 'no'); }
+  const typed = ($('free')?.value || '').trim(); if (!typed) return;
+  S.typed = typed;
+  if (q.k === 'dict') { const m = match(typed, [q.text], 'sent'); return grade(m === 'no' ? 'no' : 'ok', { typed, near: m === 'near' }); }
+  if (q.k === 'trans') { const m = match(typed, T(q.id).en, 'sent'); if (m !== 'no') { grade('ok', { typed, near: m === 'near' }); return speak(T(q.id).en[0]); } S.answered = true; S.last = { self: true, typed }; speak(T(q.id).en[0]); return renderQ(); }
+  const m = match(typed, answerOf(q), q.k);
+  grade(m === 'no' ? 'no' : 'ok', { typed, near: m === 'near', canOverride: m === 'no' && q.k === 'voc' });
+}
 function finish() {
-  const perfect = S.score === S.qs.length;
+  const perfect = S.score === S.total;
+  const sec = Math.min(40 * 60, Math.round((Date.now() - S.t0) / 1000));
+  const d = today(), lg = P.log[d] || { xp: 0, sec: 0, n: 0, ok: 0 };
   let bonus = 0;
-  if (!S.practice) {
-    if (P.lastDay !== S.day) {
-      P.streak = P.lastDay === yesterday() ? P.streak + 1 : 1;
-      P.best = Math.max(P.best, P.streak); P.days++; P.lastDay = S.day;
-      bonus = 20 + (perfect ? 30 : 0); if (perfect) P.perfect++;
-      P.xp += bonus;
-    }
+  if (!S.practice && P.lastDay !== d) {
+    P.streak = P.lastDay === addDays(d, -1) ? P.streak + 1 : 1;
+    P.best = Math.max(P.best, P.streak); P.days++; P.lastDay = d;
+    bonus = 30 + (perfect ? 30 : 0); if (perfect) P.perfect++;
+    P.xp += bonus;
   }
-  const msg = perfect ? 'Sans faute !' : S.score >= 7 ? 'Très beau trajet !' : S.score >= 4 ? 'Pas mal du tout !' : 'Le plus dur, c\'est de commencer.';
-  const res = { score: S.score, n: S.qs.length, gained: S.gained + bonus, bonus, practice: S.practice };
-  S = null; save(); renderDash(); renderHome(res, msg);
+  P.log[d] = { xp: lg.xp + S.gained + bonus, sec: lg.sec + sec, n: lg.n + S.total, ok: lg.ok + S.score };
+  for (const k of Object.keys(P.log)) if (k < addDays(d, -120)) delete P.log[k];
+  const res = { score: S.score, n: S.total, gained: S.gained + bonus, bonus, practice: S.practice, sec };
+  S = null; save(); renderDash(); renderHome(res);
 }
 
-function renderHome(res, msg) {
-  const doneToday = P.lastDay === today();
-  let h = '';
-  if (res) h = `<div class="card pop"><div class="kind">${res.practice ? 'Entraînement terminé' : 'Défi du jour terminé'}</div><div class="q">${esc(msg)}</div><p style="margin:4px 0 0;font-size:18px"><b>${res.score} / ${res.n}</b> bonnes réponses · <b>+${res.gained} XP</b>${res.bonus ? ` <span class="muted">(dont ${res.bonus} de bonus du jour)</span>` : ''}</p><p class="muted" style="margin:6px 0 0">Série : ${P.streak} jour${P.streak > 1 ? 's' : ''} d'affilée. Reviens demain pour la prolonger.</p><button class="go alt" id="practice">Encore un tour (entraînement)</button></div>`;
-  else if (doneToday) h = `<div class="card"><div class="kind">Défi du jour</div><div class="q">C'est fait pour aujourd'hui !</div><p class="hint" style="margin:0">Ta série est à ${P.streak} jour${P.streak > 1 ? 's' : ''}. Un nouveau trajet t'attend demain.</p><button class="go alt" id="practice">Entraînement libre</button></div>`;
-  else h = `<div class="card"><div class="kind">${P.streak && P.lastDay === yesterday() ? `Série en cours : ${P.streak} jour${P.streak > 1 ? 's' : ''}, ne la casse pas !` : 'Nouveau trajet disponible'}</div><div class="q">Défi du jour : 10 arrêts</div><p class="hint" style="margin:0">Traductions, écoute, phrases à trous, phrases à remettre dans l'ordre et dictée. Environ 5 minutes.${P.review.length ? ` ${Math.min(3, P.review.length)} mot${P.review.length > 1 ? 's' : ''} à revoir glissé${P.review.length > 1 ? 's' : ''} dedans.` : ''}</p><button class="go" id="start">Monter dans le bus</button></div>`;
+/* ================= ACCUEIL ET TABLEAU DE BORD ================= */
+function renderHome(res) {
+  const d = today(), doneToday = P.lastDay === d;
+  const due = Object.values(P.srs).filter(s => s.due <= d).length;
+  const n = dayNum(d), tks = Object.keys(TOPICS);
+  const pct = res ? Math.round(res.score / Math.max(1, res.n) * 100) : 0;
+  let h;
+  if (res) h = `<div class="card pop"><div class="kind"><span>${res.practice ? 'Entraînement terminé' : 'Séance du jour terminée'}</span><em>${Math.max(1, Math.round(res.sec / 60))} min</em></div><div class="q">${pct === 100 ? 'Sans faute !' : pct >= 80 ? 'Excellent trajet !' : pct >= 60 ? 'Bon trajet !' : 'Ça rentre, continue !'}</div><p style="margin:4px 0 0;font-size:18px"><b>${res.score} / ${res.n}</b> · <b>+${res.gained} XP</b>${res.bonus ? ` <span class="muted">(dont ${res.bonus} de bonus du jour)</span>` : ''}</p><p class="muted" style="margin:6px 0 0">${pct >= 80 && P.mode !== 'free' ? 'Plus de 80 % : essaie le mode Libre demain.' : 'Les erreurs reviendront demain en révision.'} Série : ${P.streak} jour${P.streak > 1 ? 's' : ''}.</p><button class="go alt" id="practice">Encore un tour (mélange au hasard)</button></div>`;
+  else if (doneToday) h = `<div class="card"><div class="kind"><span>Séance du jour</span></div><div class="q">C'est fait pour aujourd'hui !</div><p class="hint" style="margin:0">Série de ${P.streak} jour${P.streak > 1 ? 's' : ''}. Demain : nouveau point de grammaire (${esc(TOPICS[tks[(n + 1) % tks.length]][0].toLowerCase())}) et ${VCAT[VCATS[(n + 1) % VCATS.length]].toLowerCase()}.</p><button class="go alt" id="practice">Entraînement libre (mélange au hasard)</button></div>`;
+  else h = `<div class="card"><div class="kind"><span>${P.streak && P.lastDay === addDays(d, -1) ? `Série en cours : ${P.streak} jour${P.streak > 1 ? 's' : ''}, ne la casse pas !` : 'Nouvelle séance disponible'}</span><em>≈ 10 min</em></div><div class="q">Séance du jour</div><p class="hint" style="margin:0">${due ? `${Math.min(5, due)} révision${due > 1 ? 's' : ''}, puis ` : ''}${VCAT[VCATS[n % VCATS.length]].toLowerCase()}, grammaire : ${esc(TOPICS[tks[n % tks.length]][0].toLowerCase())}, dictée et ${n % 2 === 0 ? 'lecture' : 'traductions'}.</p><button class="go" id="start">Monter dans le bus</button></div>`;
   app.innerHTML = h;
-  moveBus(res ? N : 0);
+  moveBus(res ? 1 : 0);
 }
-
 function renderDash() {
   const l = levelOf(P.xp), a = xpFor(l), b = xpFor(l + 1);
+  const vals = Object.values(P.srs), known = vals.filter(s => s.b >= 4).length;
+  const all = VOC.length + GRA.length + TRA.length;
   $('pStreak').textContent = P.streak; $('pXp').textContent = P.xp;
-  $('sLevel').textContent = l; $('sWords').textContent = P.learned.length; $('sBest').textContent = P.best;
-  $('lvlTxt').textContent = `Niveau ${l} · ${P.xp - a} / ${b - a} XP pour le niveau ${l + 1} · mots de difficulté ${tierOf(l)}/3`;
+  $('sLevel').textContent = l; $('sKnown').textContent = known; $('sSeen').textContent = vals.length; $('sBest').textContent = P.best;
+  $('lvlTxt').textContent = `Niveau ${l} · ${P.xp - a} / ${b - a} XP pour le niveau ${l + 1} · ${vals.length} notions vues sur ${all}`;
   $('lvlBar').style.width = Math.round((P.xp - a) / (b - a) * 100) + '%';
-  const B = [
-    ['Premier trajet', P.days >= 1], ['3 jours d\'affilée', P.best >= 3], ['Une semaine', P.best >= 7], ['Un mois !', P.best >= 30],
-    ['Sans faute', P.perfect >= 1], ['50 mots', P.learned.length >= 50], ['100 mots', P.learned.length >= 100], ['1 000 XP', P.xp >= 1000]
-  ];
+  const days = Array.from({ length: 7 }, (_, i) => addDays(today(), i - 6));
+  const mins = days.map(d => Math.round((P.log[d]?.sec || 0) / 60));
+  const mx = Math.max(12, ...mins);
+  $('week').innerHTML = days.map((d, i) => `<div><span>${mins[i] || ''}</span><i class="${mins[i] >= 10 ? 'goal' : ''}" style="height:${Math.round(mins[i] / mx * 85)}%"></i>${'DLMMJVS'[parseDay(d).getDay()]}</div>`).join('');
+  $('weekTitle').textContent = `Minutes par jour : ${mins.reduce((x, y) => x + y, 0)} min cette semaine`;
+  const B = [['Premier trajet', P.days >= 1], ['3 jours d\'affilée', P.best >= 3], ['Une semaine', P.best >= 7], ['Un mois !', P.best >= 30], ['Sans faute', P.perfect >= 1], ['25 notions acquises', known >= 25], ['100 notions acquises', known >= 100], ['Tout vu', vals.length >= all]];
   $('badges').innerHTML = B.map(([t, on]) => `<div class="bd ${on ? '' : 'off'}"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ffcc00"/><circle cx="20" cy="20" r="13" fill="#d7263d"/><path d="M20 11l2.6 5.6 6 .6-4.5 4 1.3 6L20 24.2 14.6 27.2l1.3-6-4.5-4 6-.6z" fill="#fff"/></svg>${esc(t)}</div>`).join('');
-  const rv = P.review.map(W).filter(Boolean);
-  $('revList').innerHTML = rv.length ? rv.map(w => `<li><b>${esc(w.en)}</b> — ${esc(w.fr)}</li>`).join('') : '<li class="muted">Rien pour l\'instant.</li>';
+  for (const [id, m] of [['mChoice', 'choice'], ['mMix', 'mix'], ['mFree', 'free']]) $(id).setAttribute('aria-pressed', P.mode === m);
+  $('modeTxt').textContent = { choice: 'Choix multiples partout où c\'est possible. Idéal pour démarrer.', mix: 'Une question sur deux sans choix. Tu peux basculer à chaque question.', free: 'Tu écris toutes tes réponses : c\'est le plus efficace pour retenir. Les choix restent disponibles en indice.' }[P.mode];
+}
+function moveBus(frac) {
+  let f = frac;
+  if (f == null) f = S ? (S.i + (S.answered ? 1 : 0)) / S.qs.length : 0;
+  const st = S ? S.qs[Math.min(S.i, S.qs.length - 1)].st : -1;
+  $('bus').setAttribute('transform', `translate(${Math.round(40 + f * 616)} 0)`);
+  [...$('steps').children].forEach((el, i) => { el.className = S ? (i === st ? 'on' : i < st ? 'done' : '') : (frac === 1 ? 'done' : ''); });
 }
 
-function renderWod() {
-  const r = rng('wod' + today());
-  const tier = tierOf(levelOf(P.xp));
-  const pool = WORDS.filter(w => w.lvl === Math.min(3, tier + 1)).concat(WORDS.filter(w => w.lvl === tier));
-  const w = pool[Math.floor(r() * pool.length)];
-  $('wodEn').textContent = w.en; $('wodFr').textContent = w.fr + ' · thème ' + w.th;
-  const ex = SENT.find(s => new RegExp('\\b' + w.en.replace(/^to /, '') + '\\b', 'i').test(s.en));
-  $('wodEx').textContent = ex ? ex.en + ' — ' + ex.fr : '';
-  $('wodSay').onclick = () => speak(w.en);
-}
-
-/* ---------- Bus ---------- */
-function drawStops() { let g = ''; for (let i = 0; i <= N; i++) { const x = 40 + i * 68; g += `<rect x="${x - 2}" y="${i === N ? 84 : 96}" width="4" height="${i === N ? 34 : 22}" fill="#fff" opacity=".8"/><circle cx="${x}" cy="${i === N ? 84 : 96}" r="${i === N ? 8 : 5}" fill="${i === N ? '#ffcc00' : '#fff'}"/>`; } g += '<g fill="#fff" opacity=".55">' + Array.from({ length: 19 }, (_, i) => `<rect x="${i * 42}" y="133" width="22" height="3"/>`).join('') + '</g>'; $('stops').innerHTML = g; }
-function moveBus(n) { $('bus').setAttribute('transform', `translate(${40 + n * 68} 0)`); }
-
-/* ---------- Événements ---------- */
+/* ================= ÉVÉNEMENTS ================= */
+function begin(practice) { S = buildSession(today(), practice); renderQ(); sayIfListen(); }
+function sayIfListen() { const q = S && S.qs[S.i]; if (!q) return; if (q.k === 'voc' && q.f === 'listen') speak(W(q.id).en); if (q.k === 'dict') speak(q.text); }
 app.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.say) return speak(t.dataset.say);
-  if (t.id === 'start') { S = buildSession(today(), false); snap(); renderQ(); if (S.qs[0].k === 'listen') speak(W(S.qs[0].wid).en); return; }
-  if (t.id === 'practice') { S = buildSession(today(), true); snap(); renderQ(); if (S.qs[0].k === 'listen') speak(W(S.qs[0].wid).en); return; }
-  if (t.id === 'next') { if (S.i + 1 >= S.qs.length) return finish(); S.i++; S.answered = false; S.built = []; S.typed = ''; S.last = null; snap(); renderQ(); const q = S.qs[S.i]; if (q.k === 'listen') speak(W(q.wid).en); return; }
-  if (!S || S.answered) return;
+  if (t.dataset.slow) return speak(t.dataset.slow, true);
+  if (t.id === 'start') return begin(false);
+  if (t.id === 'practice') return begin(true);
+  if (!S) return;
   const q = S.qs[S.i];
-  if (t.dataset.ch != null) { const pick = q.opts[+t.dataset.ch]; return grade(pick === answerOf(q), { pick }); }
+  if (t.id === 'next') { if (S.i + 1 >= S.qs.length) return finish(); S.i++; S.answered = false; S.built = []; S.typed = ''; S.last = null; renderQ(); return sayIfListen(); }
+  if (t.dataset.self) {
+    const res = t.dataset.self, typed = S.last?.typed;
+    if (S.last && !S.last.self && res === 'ok') { // correction d'une réponse jugée fausse
+      S.combo++; S.score++; const xp = q.free ? 15 : 10; S.gained += xp; P.xp += xp; S.last = { ok: true, xp, typed }; srs(q.id, 'ok'); renderQ(); renderDash(); return save();
+    }
+    return grade(res, { typed });
+  }
+  if (S.answered) return;
+  if (t.id === 'toFree') { q.free = true; return renderQ(); }
+  if (t.id === 'toChoice') { q.free = false; q.hint = true; return renderQ(); }
+  if (t.dataset.ch != null) {
+    const opts = q.k === 'spot' ? ['Correcte', 'Incorrecte'] : q.opts, pick = opts[+t.dataset.ch];
+    const ok = q.k === 'spot' ? (pick === 'Correcte') === q.right : q.k === 'read' ? pick === READ[q.ri].q[q.qi][1] : answerOf(q).includes(pick) || pick === answerOf(q)[0];
+    return grade(ok ? 'ok' : 'no', { pick });
+  }
   if (t.dataset.pick != null) { S.built.push(+t.dataset.pick); return renderQ(); }
   if (t.dataset.un != null) { S.built.splice(+t.dataset.un, 1); return renderQ(); }
-  if (t.id === 'check' && q.k === 'order') { const got = S.built.map(j => q.opts[j]).join(' '); return grade(norm(got) === norm(answerOf(q))); }
-  if (t.id === 'check' && q.k === 'spell') checkSpell();
+  if (t.id === 'check') check();
 });
-function checkSpell() { const q = S.qs[S.i], v = norm($('spell').value), a = norm(answerOf(q)), a2 = norm(a.replace(/^to /, '')); if (!v) return; const exact = v === a || v === a2; const near = !exact && a2.length > 4 && Math.min(lev(v, a), lev(v, a2)) <= 1; grade(exact || near, { near }); }
-app.addEventListener('input', e => { if (e.target.id === 'spell' && S) S.typed = e.target.value; });
-app.addEventListener('keydown', e => { if (e.target.id === 'spell' && e.key === 'Enter' && S && !S.answered) { e.preventDefault(); checkSpell(); } });
+app.addEventListener('input', e => { if (e.target.id === 'free' && S) S.typed = e.target.value; });
+app.addEventListener('keydown', e => { if (e.target.id === 'free' && e.key === 'Enter' && !e.shiftKey && S && !S.answered) { e.preventDefault(); check(); } });
+document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; P.mode = b.dataset.mode; renderDash(); save(); });
 
-/* ---------- Démarrage ---------- */
-function snap() { /* l'état de session est repris par claude.hot */ }
+/* ================= DÉMARRAGE ================= */
 window.claude?.hot?.snapshot?.(() => ({ S }));
 function start(d) {
-  loadLocal(); drawStops();
-  if (d && d.S && d.S.day === today()) S = d.S;
-  renderDash(); renderWod();
+  loadLocal();
+  if (d && d.S && d.S.v === 2 && d.S.day === today()) S = d.S;
+  renderDash();
   if (S) renderQ(); else renderHome();
   connectDb();
 }
 async function connectDb() {
   try {
     const user = await window.claude?.use?.('user');
-    db = await window.claude?.use?.('db');
+    const db = await window.claude?.use?.('db');
     if (!db || !user) return;
     const id = await user.id(); if (!id) return;
     docRef = db.doc('data/users/' + id + '/progress');
@@ -410,15 +836,14 @@ async function connectDb() {
     const s = await docRef.get();
     clearTimeout(timer);
     if (s.exists) {
-      const r = { ...BLANK, ...s.data() };
-      // garde la version la plus avancée (compte ou appareil)
-      if (r.xp >= P.xp) { P = { ...r, learned: [...r.learned], review: [...r.review] }; }
+      const r = adopt(s.data());
+      if (r.xp >= P.xp) { const mode = P.mode; P = r; if (!s.data().mode) P.mode = mode; }
       dbReady = true;
-      if (r.xp < P.xp) save();
+      if (r.xp < P.xp || !s.data().srs) save();
     } else if (!s.metadata || s.metadata.fromCache === false) { dbReady = true; if (P.xp > 0) save(); }
     else return;
     $('saveTxt').textContent = 'Progression enregistrée dans ton compte : elle te suit sur tous tes appareils.';
-    renderDash(); renderWod(); if (!S) renderHome();
+    renderDash(); if (!S) renderHome();
   } catch (e) { }
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
