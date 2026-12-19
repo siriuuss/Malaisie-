@@ -18,7 +18,7 @@ Chaque jour à l'heure choisie, le jeu s'ouvre tout seul.
 
 ## 2. Le garde-fou anti-scroll (optionnel)
 
-Pour remplacer un réflexe par 5 minutes d'anglais :
+Pour remplacer un réflexe par 10 minutes d'anglais :
 
 1. **Automatisation** → **+** → **App**.
 2. Choisis une app que tu ouvres souvent (réseau social, vidéo…), coche **Est ouverte**, **Exécuter immédiatement**.
